@@ -15,183 +15,164 @@ const MODUL_DISC = {
   `,
   questions: [
     { id: 1, options: [
-      { text: "Mudah bergaul, ramah", type: "I" },
-      { text: "Penuh kepercayaan, percaya kepada orang lain.", type: "S" },
-      { text: "Petualang, pengambil resiko", type: "D" },
-      { text: "Toleran, Penuh hormat", type: "C" }
+      { text: "Mudah bergaul, ramah", p: "S", k: "S" },
+      { text: "Penuh kepercayaan, percaya kepada orang lain.", p: "I", k: "I" },
+      { text: "Petualang, pengambil resiko", p: "*", k: "D" },
+      { text: "Toleran, Penuh hormat", p: "C", k: "C" }
     ]},
     { id: 2, options: [
-      { text: "Lembut, Pendiam", type: "S" },
-      { text: "Optimis, Pengkhayal", type: "I" },
-      { text: "Pusat perhatian, Mudah bersosialisasi", type: "I" },
-      { text: "Pembuat perdamaian, Membawa ketenangan", type: "S" }
+      { text: "Lembut, Pendiam", p: "C", k: "*" },
+      { text: "Optimis, Pengkhayal", p: "D", k: "D" },
+      { text: "Pusat perhatian, Mudah bersosialisasi", p: "*", k: "I" },
+      { text: "Pembuat perdamaian, Membawa ketenangan", p: "S", k: "S" }
     ]},
     { id: 3, options: [
-      { text: "Mendorong orang lain", type: "I" },
-      { text: "Berjuang demi kesempurnaan", type: "C" },
-      { text: "Menjadi bagian tim", type: "S" },
-      { text: "Ingin mencapai tujuan", type: "D" }
+      { text: "Mendorong orang lain", p: "I", k: "I" },
+      { text: "Berjuang demi kesempurnaan", p: "*", k: "C" },
+      { text: "Menjadi bagian tim", p: "*", k: "S" },
+      { text: "Ingin mencapai tujuan", p: "D", k: "*" }
     ]},
     { id: 4, options: [
-      { text: "Menjadi frustasi", type: "D" },
-      { text: "Memendam perasaan dalam hati", type: "S" },
-      { text: "Menceritakan sisi kehidupan", type: "I" },
-      { text: "Berpihak pada oposisi", type: "C" }
+      { text: "Menjadi frustasi", p: "C", k: "C" },
+      { text: "Memendam perasaan dalam hati", p: "S", k: "S" },
+      { text: "Menceritakan sisi kehidupan", p: "*", k: "I" },
+      { text: "Berpihak pada oposisi", p: "D", k: "D" }
     ]},
     { id: 5, options: [
-      { text: "Hidup, Cerewet", type: "I" },
-      { text: "Bekerja dengan cepat, tekun", type: "D" },
-      { text: "Mencoba mempertahankan keseimbangan", type: "S" },
-      { text: "Mencoba mengikuti aturan", type: "C" }
+      { text: "Hidup, Cerewet", p: "I", k: "*" },
+      { text: "Bekerja dengan cepat, tekun", p: "D", k: "D" },
+      { text: "Mencoba mempertahankan keseimbangan", p: "S", k: "S" },
+      { text: "Mencoba mengikuti aturan", p: "*", k: "C" }
     ]},
     { id: 6, options: [
-      { text: "Mengatur waktu secara efisien", type: "C" },
-      { text: "Sering terburu - buru, Merasa tertekan", type: "D" },
-      { text: "Hal - hal sosial merupakan hal yang penting", type: "I" },
-      { text: "Menyelesaikan apa yang telah dimulai", type: "S" }
+      { text: "Mengatur waktu secara efisien", p: "C", k: "*" },
+      { text: "Sering terburu - buru, Merasa tertekan", p: "D", k: "D" },
+      { text: "Hal - hal sosial merupakan hal yang penting", p: "I", k: "I" },
+      { text: "Menyelesaikan apa yang telah dimulai", p: "S", k: "S" }
     ]},
     { id: 7, options: [
-      { text: "Menolak perubahan mendadak", type: "S" },
-      { text: "Cenderung sering berjanji", type: "I" },
-      { text: "Menyendiri jika dibawah tekanan", type: "C" },
-      { text: "Tidak takut berkelahi", type: "D" }
+      { text: "Menolak perubahan mendadak", p: "S", k: "*" },
+      { text: "Cenderung sering berjanji", p: "I", k: "I" },
+      { text: "Menyendiri jika dibawah tekanan", p: "*", k: "C" },
+      { text: "Tidak takut berkelahi", p: "*", k: "D" }
     ]},
     { id: 8, options: [
-      { text: "Seorang pendukung yang baik", type: "S" },
-      { text: "Seorang pendengar yang baik", type: "S" },
-      { text: "Seorang penganalisa yang baik", type: "C" },
-      { text: "Seorang delegasi yang baik", type: "D" }
+      { text: "Seorang pendukung yang baik", p: "I", k: "I" },
+      { text: "Seorang pendengar yang baik", p: "S", k: "S" },
+      { text: "Seorang penganalisa yang baik", p: "C", k: "C" },
+      { text: "Seorang delegasi yang baik", p: "D", k: "D" }
     ]},
     { id: 9, options: [
-      { text: "Yang penting adalah hasil", type: "D" },
-      { text: "Melakukan dengan benar, ketepatan dihitung", type: "C" },
-      { text: "Buat menjadi menyenangkan", type: "I" },
-      { text: "Mari melakukan bersama", type: "S" }
+      { text: "Yang penting adalah hasil", p: "D", k: "D" },
+      { text: "Melakukan dengan benar, ketepatan dihitung", p: "C", k: "C" },
+      { text: "Buat menjadi menyenangkan", p: "*", k: "I" },
+      { text: "Mari melakukan bersama", p: "*", k: "S" }
     ]},
     { id: 10, options: [
-      { text: "Akan melakukan tanpa kontrol diri", type: "I" },
-      { text: "Akan membeli berdasarkan hasrat", type: "I" },
-      { text: "Akan menunggu, Tidak ada tekanan", type: "S" },
-      { text: "Akan membelanjakan apa yang saya inginkan", type: "D" }
+      { text: "Akan melakukan tanpa kontrol diri", p: "*", k: "C" },
+      { text: "Akan membeli berdasarkan hasrat", p: "D", k: "D" },
+      { text: "Akan menunggu, Tidak ada tekanan", p: "S", k: "S" },
+      { text: "Akan membelanjakan apa yang saya inginkan", p: "I", k: "*" }
     ]},
     { id: 11, options: [
-      { text: "Ramah, Mudah berteman", type: "I" },
-      { text: "Unik, Bosan dengan rutinitas", type: "I" },
-      { text: "Aktif merubah hal - hal", type: "D" },
-      { text: "Menginginkan sesuatu yang pasti", type: "C" }
+      { text: "Ramah, Mudah berteman", p: "S", k: "*" },
+      { text: "Unik, Bosan dengan rutinitas", p: "*", k: "I" },
+      { text: "Aktif merubah hal - hal", p: "D", k: "D" },
+      { text: "Menginginkan sesuatu yang pasti", p: "C", k: "C" }
     ]},
     { id: 12, options: [
-      { text: "Non Konfrontasi, Mengalah", type: "S" },
-      { text: "Penuh dengan rincian", type: "C" },
-      { text: "Perubahan pada menit terakhir", type: "I" },
-      { text: "Penuntut, Perusak", type: "D" }
+      { text: "Non Konfrontasi, Mengalah", p: "*", k: "S" },
+      { text: "Penuh dengan rincian", p: "C", k: "*" },
+      { text: "Perubahan pada menit terakhir", p: "I", k: "I" },
+      { text: "Penuntut, Perusak", p: "D", k: "D" }
     ]},
     { id: 13, options: [
-      { text: "Menginginkan kemajuan", type: "D" },
-      { text: "Puas dengan beberapa hal, mudah puas", type: "S" },
-      { text: "Menggambarkan perasaan secara terbuka", type: "I" },
-      { text: "Rendah hati, sederhana", type: "S" }
+      { text: "Menginginkan kemajuan", p: "D", k: "D" },
+      { text: "Puas dengan beberapa hal, mudah puas", p: "S", k: "*" },
+      { text: "Menggambarkan perasaan secara terbuka", p: "I", k: "*" },
+      { text: "Rendah hati, sederhana", p: "*", k: "C" }
     ]},
     { id: 14, options: [
-      { text: "Tenang, Pendiam", type: "S" },
-      { text: "Bahagia, Riang", type: "I" },
-      { text: "Menyenangkan, Baik", type: "I" },
-      { text: "Tegas, Berani", type: "D" }
+      { text: "Tenang, Pendiam", p: "C", k: "C" },
+      { text: "Bahagia, Riang", p: "I", k: "I" },
+      { text: "Menyenangkan, Baik", p: "S", k: "*" },
+      { text: "Tegas, Berani", p: "D", k: "D" }
     ]},
     { id: 15, options: [
-      { text: "Menghabiskan waktu berharga dengan orang lain", type: "I" },
-      { text: "Merencanakan masa depan, Menyiapkan diri", type: "C" },
-      { text: "Perjalanan menuju petualangan baru", type: "D" },
-      { text: "Mendapat penghargaan jika mencapai tujuan", type: "D" }
+      { text: "Menghabiskan waktu berharga dengan orang lain", p: "S", k: "S" },
+      { text: "Merencanakan masa depan, Menyiapkan diri", p: "C", k: "*" },
+      { text: "Perjalanan menuju petualangan baru", p: "I", k: "I" },
+      { text: "Mendapat penghargaan jika mencapai tujuan", p: "D", k: "D" }
     ]},
     { id: 16, options: [
-      { text: "Peraturan perlu ditolak", type: "D" },
-      { text: "Peraturan membuat adil", type: "C" },
-      { text: "Peraturan membuat bosan", type: "I" },
-      { text: "Peraturan membuat aman", type: "S" }
+      { text: "Peraturan perlu ditolak", p: "*", k: "D" },
+      { text: "Peraturan membuat adil", p: "C", k: "*" },
+      { text: "Peraturan membuat bosan", p: "I", k: "I" },
+      { text: "Peraturan membuat aman", p: "S", k: "S" }
     ]},
     { id: 17, options: [
-      { text: "Pendidikan, Kebudayaan", type: "C" },
-      { text: "Pencapaian, Penghargaan", type: "D" },
-      { text: "Keselamatan, Keamanan", type: "S" },
-      { text: "Sosial Pertemuan, Kelompok", type: "I" }
+      { text: "Pendidikan, Kebudayaan", p: "*", k: "C" },
+      { text: "Pencapaian, Penghargaan", p: "D", k: "D" },
+      { text: "Keselamatan, Keamanan", p: "S", k: "S" },
+      { text: "Sosial Pertemuan, Kelompok", p: "I", k: "*" }
     ]},
     { id: 18, options: [
-      { text: "Bertanggung jawab, Pendekatan langsung", type: "D" },
-      { text: "Mudah bergaul, Antusias", type: "I" },
-      { text: "Mudah ditebak, Konsisten", type: "S" },
-      { text: "Waspada, Berhati - hati", type: "C" }
+      { text: "Bertanggung jawab, Pendekatan langsung", p: "D", k: "D" },
+      { text: "Mudah bergaul, Antusias", p: "*", k: "I" },
+      { text: "Mudah ditebak, Konsisten", p: "*", k: "S" },
+      { text: "Waspada, Berhati - hati", p: "C", k: "*" }
     ]},
     { id: 19, options: [
-      { text: "Tidak mudah dikalahkan", type: "D" },
-      { text: "Akan melakukan sesuai perintah mengikuti pimpinan", type: "S" },
-      { text: "Riang, Ceria", type: "I" },
-      { text: "Ingin segalanya teratur, Rapi", type: "C" }
+      { text: "Tidak mudah dikalahkan", p: "D", k: "D" },
+      { text: "Akan melakukan sesuai perintah mengikuti pimpinan", p: "S", k: "*" },
+      { text: "Riang, Ceria", p: "I", k: "I" },
+      { text: "Ingin segalanya teratur, Rapi", p: "*", k: "C" }
     ]},
     { id: 20, options: [
-      { text: "Saya akan pimpin mereka", type: "D" },
-      { text: "Saya akan mengikuti", type: "S" },
-      { text: "Saya akan bujuk mereka", type: "I" },
-      { text: "Saya akan mendapatkan faktanya", type: "C" }
+      { text: "Saya akan pimpin mereka", p: "D", k: "*" },
+      { text: "Saya akan mengikuti", p: "S", k: "S" },
+      { text: "Saya akan bujuk mereka", p: "I", k: "I" },
+      { text: "Saya akan mendapatkan faktanya", p: "C", k: "*" }
     ]},
     { id: 21, options: [
-      { text: "Memikirkan orang lain dahulu", type: "S" },
-      { text: "Kompetitif, Menyukai tantangan", type: "D" },
-      { text: "Optimis, Positif", type: "I" },
-      { text: "Berpikiran logis, Sistematis", type: "C" }
+      { text: "Memikirkan orang lain dahulu", p: "S", k: "S" },
+      { text: "Kompetitif, Menyukai tantangan", p: "D", k: "D" },
+      { text: "Optimis, Positif", p: "I", k: "I" },
+      { text: "Berpikiran logis, Sistematis", p: "*", k: "C" }
     ]},
     { id: 22, options: [
-      { text: "Menyenangkan orang, Ramah", type: "I" },
-      { text: "Tertawa Keras, hidup", type: "I" },
-      { text: "Berani, tegas", type: "D" },
-      { text: "Tenang, Pendiam", type: "S" }
+      { text: "Menyenangkan orang, Ramah", p: "S", k: "S" },
+      { text: "Tertawa Keras, hidup", p: "*", k: "I" },
+      { text: "Berani, tegas", p: "D", k: "D" },
+      { text: "Tenang, Pendiam", p: "C", k: "C" }
     ]},
     { id: 23, options: [
-      { text: "Menginginkan kekuasaan lebih", type: "D" },
-      { text: "Menginginkan kesempatan baru", type: "I" },
-      { text: "Menghindari konflik apapun", type: "S" },
-      { text: "Menginginkan arah yang jelas", type: "C" }
+      { text: "Menginginkan kekuasaan lebih", p: "*", k: "D" },
+      { text: "Menginginkan kesempatan baru", p: "I", k: "*" },
+      { text: "Menghindari konflik apapun", p: "S", k: "S" },
+      { text: "Menginginkan arah yang jelas", p: "*", k: "C" }
     ]},
     { id: 24, options: [
-      { text: "Bisa diandalkan, Bisa digantungkan", type: "S" },
-      { text: "Kreatif, Unik", type: "I" },
-      { text: "Berorientasi kepada hasil, inti", type: "D" },
-      { text: "Memegang teguh standard tinggi, akurat", type: "C" }
+      { text: "Bisa diandalkan, Bisa digantungkan", p: "*", k: "S" },
+      { text: "Kreatif, Unik", p: "I", k: "I" },
+      { text: "Berorientasi kepada hasil, inti", p: "D", k: "*" },
+      { text: "Memegang teguh standard tinggi, akurat", p: "C", k: "C" }
     ]}
   ],
-  mapDiffToScale(dim, diffVal) {
-    const table = [
-      { min: 15, max: 24, D: 8, I: 8, S: 8, C: 8 },
-      { min: 12, max: 14, D: 7, I: 7, S: 7, C: 7 },
-      { min: 9,  max: 11, D: 6, I: 6, S: 6, C: 6 },
-      { min: 7,  max: 8,  D: 5, I: 5, S: 5, C: 5 },
-      { min: 5,  max: 6,  D: 4, I: 4, S: 4, C: 4 },
-      { min: 4,  max: 4,  D: 3, I: 3, S: 3, C: 3 },
-      { min: 3,  max: 3,  D: 1.0, I: 2.0, S: 2.0, C: 2.0 },
-      { min: 2,  max: 2,  D: 0.5, I: 1.0, S: 1.5, C: 1.5 },
-      { min: 1,  max: 1,  D: 0.0, I: 0.5, S: 1.0, C: 1.0 },
-      { min: 0,  max: 0,  D: -0.5, I: 0.0, S: 0.5, C: 0.5 },
-      { min: -1, max: -1, D: -1.0, I: -0.5, S: 0.0, C: 1.0 },
-      { min: -2, max: -2, D: -1.5, I: -1.0, S: -0.5, C: 0.0 },
-      { min: -3, max: -3, D: -2.0, I: -1.8, S: -1.0, C: -0.5 },
-      { min: -4, max: -4, D: -3.0, I: -2.5, S: -2.0, C: -1.5 },
-      { min: -5, max: -5, D: -4.0, I: -3.63, S: -3.0, C: -2.5 },
-      { min: -7, max: -6, D: -5.0, I: -4.5, S: -4.0, C: -3.5 },
-      { min: -9, max: -8, D: -6.0, I: -5.5, S: -5.0, C: -4.5 },
-      { min: -12, max: -10, D: -7.0, I: -6.5, S: -6.0, C: -5.5 },
-      { min: -24, max: -13, D: -8.0, I: -8.0, S: -8.0, C: -8.0 }
-    ];
-    const row = table.find(r => diffVal >= r.min && diffVal <= r.max);
-    return row ? row[dim] : 0;
-  },
   score(answersObj) {
-    const most = { D: 0, I: 0, S: 0, C: 0 };
-    const least = { D: 0, I: 0, S: 0, C: 0 };
+    const most = { D: 0, I: 0, S: 0, C: 0, Star: 0 };
+    const least = { D: 0, I: 0, S: 0, C: 0, Star: 0 };
 
     this.questions.forEach((q, idx) => {
       const a = answersObj[idx];
-      if (a && a.most) most[a.most]++;
-      if (a && a.least) least[a.least]++;
+      if (a && a.mostIdx !== undefined && q.options[a.mostIdx]) {
+        const pVal = q.options[a.mostIdx].p;
+        if (pVal === "*") most.Star++; else most[pVal]++;
+      }
+      if (a && a.leastIdx !== undefined && q.options[a.leastIdx]) {
+        const kVal = q.options[a.leastIdx].k;
+        if (kVal === "*") least.Star++; else least[kVal]++;
+      }
     });
 
     const diff = {
@@ -201,30 +182,7 @@ const MODUL_DISC = {
       C: most.C - least.C
     };
 
-    const g1 = {
-      D: Math.max(-8, Math.min(8, Number(((most.D - 6) * 1.1).toFixed(1)))),
-      I: Math.max(-8, Math.min(8, Number(((most.I - 6) * 1.1).toFixed(1)))),
-      S: Math.max(-8, Math.min(8, Number(((most.S - 6) * 1.1).toFixed(1)))),
-      C: Math.max(-8, Math.min(8, Number(((most.C - 6) * 1.1).toFixed(1))))
-    };
-
-    const g2 = {
-      D: Math.max(-8, Math.min(8, Number(((6 - least.D) * 1.1).toFixed(1)))),
-      I: Math.max(-8, Math.min(8, Number(((6 - least.I) * 1.1).toFixed(1)))),
-      S: Math.max(-8, Math.min(8, Number(((6 - least.S) * 1.1).toFixed(1)))),
-      C: Math.max(-8, Math.min(8, Number(((6 - least.C) * 1.1).toFixed(1))))
-    };
-
-    const g3 = {
-      D: this.mapDiffToScale("D", diff.D),
-      I: this.mapDiffToScale("I", diff.I),
-      S: this.mapDiffToScale("S", diff.S),
-      C: this.mapDiffToScale("C", diff.C)
-    };
-
-    const sortedDims = Object.keys(g3).sort((a, b) => g3[b] - g3[a]);
-    const primaryType = `${sortedDims[0]} / ${sortedDims[1]}`;
-
-    return { most, least, diff, g1, g2, g3, primaryType };
+    const sorted = ["D", "I", "S", "C"].sort((a, b) => diff[b] - diff[a]);
+    return { most, least, diff, primaryType: sorted[0] };
   }
 };
