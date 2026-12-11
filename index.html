@@ -84,23 +84,68 @@
     .bio-table td:first-child { color: var(--muted); width: 38%; }
     .bio-table td:last-child { font-weight: 600; }
 
-    /* Runner Tes */
-    .q-img-box {
-      background: #fff; border: 1px solid var(--border); border-radius: 8px;
-      padding: 12px; text-align: center; margin: 16px 0;
+    /* Runner Tes: Gambar Soal Bar Atas -> Teks Soal -> Kartu Pilihan A-E */
+    .q-top-box {
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 8px;
+      padding: 14px; text-align: center; margin-bottom: 14px;
     }
-    .q-img-box img { max-width: 100%; max-height: 430px; object-fit: contain; }
+    .q-top-box img { max-width: 100%; max-height: 360px; object-fit: contain; display: block; margin: 0 auto; }
 
+    .q-prompt-text {
+      font-weight: 600; font-size: 1.04rem; line-height: 1.5; margin: 12px 0 18px 0; color: var(--text);
+    }
+
+    /* Tombol Pilihan Teks Standar (C4) */
     .opt-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 12px; margin: 20px 0;
+      gap: 12px; margin: 14px 0 20px 0;
     }
     .opt-btn {
-      padding: 15px; font-size: 1.2rem; font-weight: 800; border-radius: 8px;
-      border: 2px solid var(--border); background: #f8fafc; cursor: pointer;
+      padding: 15px 10px; font-size: 1.18rem; font-weight: 800; border-radius: 8px;
+      border: 2px solid var(--border); background: #f8fafc; cursor: pointer; transition: all 0.12s;
     }
     .opt-btn:hover { border-color: var(--primary); background: #eff6ff; }
-    .opt-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .opt-btn.selected {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: 0 3px 8px rgba(30, 58, 138, 0.25);
+    }
+
+    /* Kartu Pilihan Bergambar (A, B, C, D, E untuk TIU) */
+    .opt-img-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 12px; margin: 14px 0 22px 0;
+    }
+    @media (max-width: 640px) {
+      .opt-img-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .opt-img-card {
+      background: #ffffff; border: 2px solid var(--border); border-radius: 10px;
+      padding: 10px 8px 12px 8px; cursor: pointer; transition: all 0.15s;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .opt-img-card:hover {
+      border-color: var(--primary); background: #eff6ff; transform: translateY(-2px);
+    }
+    .opt-img-card.selected {
+      border-color: var(--primary); background: #dbeafe;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    }
+    .opt-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 99px;
+      background: #e2e8f0; color: var(--text); font-weight: 800; font-size: 0.95rem;
+    }
+    .opt-img-card.selected .opt-badge {
+      background: var(--primary); color: #ffffff;
+    }
+    .opt-thumb-wrap {
+      width: 100%; aspect-ratio: 1 / 1; max-width: 130px;
+      background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px;
+    }
+    .opt-thumb-wrap img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
 
     /* Tabel DISC */
     .disc-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
@@ -215,7 +260,7 @@
           <div class="mod-card" id="card-TIU" onclick="selectModule('TIU')">
             <div>
               <div style="font-weight:700; font-size:1.02rem;">2. Tes Intelejensi Umum (TIU)</div>
-              <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">30 Soal Analogi Gambar (1–5) • 6 Menit</div>
+              <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">30 Soal Analogi Gambar (A–E) • 6 Menit</div>
             </div>
             <span class="badge badge-pending" id="status-TIU">BELUM DIKERJAKAN</span>
           </div>
@@ -272,7 +317,7 @@
 
     <!-- STEP 5: PENGERJAAN MODUL TES AKTIF -->
     <div id="screen-test" class="card screen">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
         <span style="font-weight:700; color:var(--primary); font-size:1.05rem;" id="test-q-label">Soal 1</span>
         <span style="font-size:0.88rem; color:var(--muted); font-weight:600;" id="test-answered-label">Terjawab: 0</span>
       </div>
@@ -585,8 +630,8 @@
         const cur = session.answers[session.qIdx] || {};
         let rowsHtml = item.options.map((opt, idx) => `
           <tr>
-            <td style="text-align:center;"><input type="radio" name="disc_m" ${cur.mostIdx === idx ? "checked" : ""} onchange="pickDisc('most', ${idx}, '${opt.type}')"></td>
-            <td style="text-align:center;"><input type="radio" name="disc_l" ${cur.leastIdx === idx ? "checked" : ""} onchange="pickDisc('least', ${idx}, '${opt.type}')"></td>
+            <td style="text-align:center;"><input type="radio" name="disc_m" ${cur.mostIdx === idx ? "checked" : ""} onchange="pickDisc('most', ${idx}, '${opt.p}')"></td>
+            <td style="text-align:center;"><input type="radio" name="disc_l" ${cur.leastIdx === idx ? "checked" : ""} onchange="pickDisc('least', ${idx}, '${opt.k}')"></td>
             <td>${opt.text}</td>
           </tr>
         `).join("");
@@ -602,17 +647,46 @@
         `;
       } else {
         const curAns = session.answers[session.qIdx] || "";
-        const imgHtml = item.image
-          ? `<div class="q-img-box" id="img-wrap"><img src="${item.image}" alt="Soal" onerror="document.getElementById('img-wrap').style.display='none'"></div>`
+
+        // 1. Gambar Soal di Bar Atas
+        const topImgHtml = item.image
+          ? `<div class="q-top-box" id="top-img-wrap"><img src="${item.image}" alt="Gambar Soal" onerror="document.getElementById('top-img-wrap').style.display='none'"></div>`
           : "";
-        const optsHtml = item.options.map(opt => `
-          <button type="button" class="opt-btn ${curAns === opt ? "selected" : ""}" onclick="pickMC('${opt}')">${opt}</button>
-        `).join("");
+
+        // 2. Render Pilihan Jawaban (Otomatis deteksi opsi bergambar A-E vs opsi teks biasa)
+        const hasImageOptions = item.options.some(o => typeof o === "object" && o !== null && o.image);
+
+        let optsBlockHtml = "";
+        if (hasImageOptions) {
+          const cardsHtml = item.options.map(opt => {
+            const val = opt.value;
+            const lbl = opt.label || opt.value;
+            const selClass = curAns === val ? "selected" : "";
+            return `
+              <button type="button" class="opt-img-card ${selClass}" onclick="pickMC('${val}')">
+                <span class="opt-badge">${lbl}</span>
+                <div class="opt-thumb-wrap">
+                  <img src="${opt.image}" alt="Pilihan ${lbl}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <span style="display:none; font-weight:700; color:#64748b;">${lbl}</span>
+                </div>
+              </button>
+            `;
+          }).join("");
+          optsBlockHtml = `<div class="opt-img-grid">${cardsHtml}</div>`;
+        } else {
+          const btnsHtml = item.options.map(opt => {
+            const val = typeof opt === "object" ? opt.value : opt;
+            const lbl = typeof opt === "object" ? (opt.label || opt.value) : opt;
+            const selClass = curAns === val ? "selected" : "";
+            return `<button type="button" class="opt-btn ${selClass}" onclick="pickMC('${val}')">${lbl}</button>`;
+          }).join("");
+          optsBlockHtml = `<div class="opt-grid">${btnsHtml}</div>`;
+        }
 
         body.innerHTML = `
-          <p style="font-weight:600; font-size:1.02rem;">${item.q}</p>
-          ${imgHtml}
-          <div class="opt-grid">${optsHtml}</div>
+          ${topImgHtml}
+          <div class="q-prompt-text">${item.q}</div>
+          ${optsBlockHtml}
         `;
       }
 
