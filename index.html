@@ -348,6 +348,13 @@
   <script>
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz-GYx4kQQkDu5Z5r2agUApEgasFnD78B7D4yakDuB-a5y_LHU_fL83gMH8PWInwYoUYA/exec";
     const STORAGE_KEY = "mekanik_portal_session";
+    const IMG_DIR = "images/";
+
+    function resolveImg(path) {
+      if (!path) return "";
+      if (path.startsWith("http") || path.startsWith(IMG_DIR)) return path;
+      return IMG_DIR + path;
+    }
 
     const MODULES = {
       C4: MODUL_C4,
@@ -553,7 +560,7 @@
 
       const img = document.getElementById("prep-img");
       if (mod.instructionImage) {
-        img.src = mod.instructionImage;
+        img.src = resolveImg(mod.instructionImage);
         img.style.display = "block";
       } else {
         img.style.display = "none";
@@ -650,7 +657,7 @@
 
         // 1. Gambar Soal di Bar Atas
         const topImgHtml = item.image
-          ? `<div class="q-top-box" id="top-img-wrap"><img src="${item.image}" alt="Gambar Soal" onerror="document.getElementById('top-img-wrap').style.display='none'"></div>`
+          ? `<div class="q-top-box" id="top-img-wrap"><img src="${resolveImg(item.image)}" alt="Gambar Soal" onerror="document.getElementById('top-img-wrap').style.display='none'"></div>`
           : "";
 
         // 2. Render Pilihan Jawaban (Otomatis deteksi opsi bergambar A-E vs opsi teks biasa)
@@ -666,7 +673,7 @@
               <button type="button" class="opt-img-card ${selClass}" onclick="pickMC('${val}')">
                 <span class="opt-badge">${lbl}</span>
                 <div class="opt-thumb-wrap">
-                  <img src="${opt.image}" alt="Pilihan ${lbl}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <img src="${resolveImg(opt.image)}" alt="Pilihan ${lbl}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                   <span style="display:none; font-weight:700; color:#64748b;">${lbl}</span>
                 </div>
               </button>
