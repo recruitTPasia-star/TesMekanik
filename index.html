@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Asesmen Mekanik Terpadu (7 Alat Tes)</title>
+  <title>Portal Asesmen Terpadu — Kandidat Mekanik (7 Alat Tes)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap');
     body {
       font-family: 'Inter', sans-serif;
       background-color: #f8fafc;
@@ -47,7 +47,7 @@
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-extrabold text-sm shrink-0">MK</div>
         <div class="truncate">
-          <div class="text-sm font-bold tracking-tight truncate">Portal Asesmen Mekanik Terpadu</div>
+          <div id="appHeaderTitle" class="text-sm font-bold tracking-tight truncate">Portal Asesmen Terpadu — Kandidat Mekanik</div>
           <div id="topTokenBadge" class="text-[11px] text-slate-400 mono truncate">Belum masuk sesi</div>
         </div>
       </div>
@@ -55,8 +55,8 @@
         <button id="btnBackToHub" type="button" onclick="openHubScreen()" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700 transition">
           Daftar Tes
         </button>
-        <button id="btnEndSessionTop" type="button" onclick="confirmFinishSession()" class="hidden px-3 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-xs font-bold text-white transition">
-          Akhiri Sesi
+        <button id="btnEndSessionTop" type="button" onclick="confirmFinishSession()" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white transition">
+          Selesai &amp; Tutup Sesi (7/7)
         </button>
       </div>
     </div>
@@ -69,11 +69,11 @@
     <section id="screen-token" class="screen active">
       <div class="max-w-lg mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mt-4">
         <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-3">
-          Asesmen Kandidat Mekanik (7 Modul)
+          Asesmen Kandidat Mekanik (7 Alat Tes)
         </span>
         <h1 class="text-2xl font-extrabold text-slate-900 mb-2">Masuk dengan Token</h1>
         <p class="text-sm text-slate-500 mb-6">
-          Masukkan kode token resmi (contoh: <span class="mono font-bold text-slate-700">MEK-8X9Y2Z</span>). Progres tiap modul tersimpan otomatis sehingga Anda bisa melanjutkan kembali jika koneksi terputus atau halaman di-refresh.
+          Masukkan kode token resmi (contoh: <span class="mono font-bold text-slate-700">MEK-8X9Y2Z</span>). Progres setiap modul tersimpan otomatis sehingga Anda dapat melanjutkan kembali bila halaman ter-refresh.
         </p>
 
         <form id="tokenForm" onsubmit="handleTokenSubmit(event)" class="space-y-4">
@@ -103,7 +103,7 @@
         <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
           <div>
             <h2 class="text-xl font-extrabold text-slate-900">Data Diri Kandidat</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Lengkapi identitas sebelum membuka daftar modul tes.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Lengkapi identitas sebelum membuka galeri 7 modul tes.</p>
           </div>
           <span id="bioTokenChip" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold mono"></span>
         </div>
@@ -156,23 +156,27 @@
       </div>
     </section>
 
-    <!-- SCREEN 3: MODULE HUB (7 MODUL) -->
+    <!-- SCREEN 3: MODULE HUB (7 MODUL — BEBAS URUTAN, WAJIB SELESAI SEMUA) -->
     <section id="screen-hub" class="screen">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Dashboard Pengerjaan</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Galeri Asesmen (Bebas Urutan &bull; Wajib Selesai 7/7)</div>
           <h2 id="hubCandidateName" class="text-xl font-extrabold text-slate-900 mt-0.5">Kandidat</h2>
           <p id="hubCandidateMeta" class="text-xs text-slate-500 mt-0.5"></p>
         </div>
         <div class="flex items-center gap-3">
           <div class="text-right">
-            <div class="text-[11px] font-semibold text-slate-500">Modul Selesai</div>
+            <div class="text-[11px] font-semibold text-slate-500">Progres Tuntas</div>
             <div id="hubProgressCount" class="text-base font-extrabold text-slate-900 mono">0 / 7</div>
           </div>
-          <button type="button" onclick="confirmFinishSession()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-            Selesaikan &amp; Tutup Sesi
+          <button id="btnHubFinishSession" type="button" disabled onclick="confirmFinishSession()" class="px-4 py-2.5 rounded-xl bg-slate-300 text-slate-600 cursor-not-allowed text-xs font-bold transition">
+            Wajib Selesai 7/7
           </button>
         </div>
+      </div>
+
+      <div id="hubRuleBanner" class="rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-3 text-xs text-blue-900 mb-6 flex items-center justify-between gap-3">
+        <span><strong>Bebas Urutan:</strong> Silakan pilih dan kerjakan tes mana saja terlebih dahulu. Seluruh <strong>7 alat tes wajib diselesaikan</strong> sebelum sesi dapat ditutup.</span>
       </div>
 
       <div id="moduleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -192,10 +196,36 @@
 
         <div id="instBody" class="text-sm text-slate-700 leading-relaxed space-y-3 mb-6"></div>
 
+        <!-- Kotak Latihan Khusus Kraepelin -->
+        <div id="kraepelinPracticeBox" class="hidden bg-blue-50/70 border border-blue-200 rounded-xl p-4 mb-6">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-blue-800 mb-1">Latihan Wajib Sebelum Mulai (3 Contoh)</div>
+          <p class="text-xs text-slate-600 mb-3">Jumlahkan dua angka dari <strong>BAWAH ke ATAS</strong> dan ketikkan <strong>digit satuannya saja</strong>:</p>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-white rounded-xl border border-blue-200 p-3">
+              <div class="text-xs text-slate-400 font-bold mb-1">Contoh 1</div>
+              <div class="text-lg font-extrabold mono text-slate-800">8<br/>7</div>
+              <div class="text-[11px] text-slate-500 mt-1">7 + 8 = 15 &rarr;</div>
+              <input id="kpPrac0" type="text" maxlength="1" oninput="checkKraepelinPractice()" placeholder="?" class="mt-1.5 w-12 h-10 text-center rounded-lg border-2 border-slate-300 font-extrabold mono text-base focus:border-blue-600 outline-none" />
+            </div>
+            <div class="bg-white rounded-xl border border-blue-200 p-3">
+              <div class="text-xs text-slate-400 font-bold mb-1">Contoh 2</div>
+              <div class="text-lg font-extrabold mono text-slate-800">9<br/>4</div>
+              <div class="text-[11px] text-slate-500 mt-1">4 + 9 = 13 &rarr;</div>
+              <input id="kpPrac1" type="text" maxlength="1" oninput="checkKraepelinPractice()" placeholder="?" class="mt-1.5 w-12 h-10 text-center rounded-lg border-2 border-slate-300 font-extrabold mono text-base focus:border-blue-600 outline-none" />
+            </div>
+            <div class="bg-white rounded-xl border border-blue-200 p-3">
+              <div class="text-xs text-slate-400 font-bold mb-1">Contoh 3</div>
+              <div class="text-lg font-extrabold mono text-slate-800">2<br/>5</div>
+              <div class="text-[11px] text-slate-500 mt-1">5 + 2 = 7 &rarr;</div>
+              <input id="kpPrac2" type="text" maxlength="1" oninput="checkKraepelinPractice()" placeholder="?" class="mt-1.5 w-12 h-10 text-center rounded-lg border-2 border-slate-300 font-extrabold mono text-base focus:border-blue-600 outline-none" />
+            </div>
+          </div>
+          <div id="kpPracStatus" class="text-xs font-bold text-amber-700 mt-3 text-center">Isi ketiga latihan dengan benar (5, 3, 7) untuk mengaktifkan tombol Mulai Tes.</div>
+        </div>
+
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 space-y-1.5 mb-6">
           <div class="font-bold text-slate-800">Ketentuan Sesi:</div>
-          <div>&bull; Waktu berjalan otomatis sejak tombol <strong>Mulai Tes</strong> ditekan dan tersubmit otomatis saat waktu habis.</div>
-          <div>&bull; Jika halaman ter-refresh atau koneksi terputus, progres Anda akan dipulihkan otomatis saat kembali masuk dengan token yang sama.</div>
+          <div>&bull; Waktu berjalan otomatis sejak tombol <strong>Mulai Tes Sekarang</strong> ditekan dan tersubmit otomatis saat waktu habis.</div>
           <div>&bull; Hindari berpindah tab/aplikasi atau membuka jendela lain selama mengerjakan soal.</div>
         </div>
 
@@ -203,7 +233,7 @@
           <button type="button" onclick="openHubScreen()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 transition">
             &larr; Kembali ke Daftar Tes
           </button>
-          <button type="button" onclick="beginActiveModule()" class="px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold transition">
+          <button id="btnStartModule" type="button" onclick="beginActiveModule()" class="px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold transition">
             Mulai Tes Sekarang &rarr;
           </button>
         </div>
@@ -255,73 +285,36 @@
 
   </main>
 
+  <!-- KONFIGURASI & 7 MODUL TES -->
+  <script>
+    window.TEST_MODULES = window.TEST_MODULES || {};
+  </script>
+  <script src="portal_config.js"></script>
+  <script src="modul_set.js"></script>
   <script src="modul_spm.js"></script>
+  <script src="modul_tiu.js"></script>
+  <script src="modul_disc.js"></script>
+  <script src="modul_kraepelin.js"></script>
+  <script src="modul_papi.js"></script>
+  <script src="modul_c4.js"></script>
+
   <script>
     // =========================================================================
-    // KONFIGURASI PORTAL ASESMEN MEKANIK (7 MODUL)
+    // KONFIGURASI TERPADU DARI portal_config.js
     // =========================================================================
-    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxv7AgB8Va6xNM2qaS2h-O5k3a23YbiMap8HU_OdXkZ0OpHGh9SUaFiMva5oIOp49FL/exec";
-    const LOCAL_STORAGE_KEY = "mekanik_7tes_session_v1";
-    const MAX_STRIKES = 10;
+    const CFG = window.PORTAL_CONFIG || {};
+    const WEBHOOK_URL = CFG.WEBHOOK_URL || "";
+    const LOCAL_STORAGE_KEY = CFG.STORAGE_KEY || "portal_mekanik_7tes_session_v1";
+    const MODULE_LIST = CFG.MODULE_LIST || CFG.BATTERY_ORDER || ["SET", "SPM", "TIU", "DISC", "KRAEPELIN", "PAPI", "C4"];
+    const MODULES_META = CFG.MODULES || {};
+    const MAX_STRIKES = Number(CFG.MAX_STRIKES || 3);
+    const GRACE_MS = Number(CFG.TRANSITION_GRACE_MS || 3500);
 
-    const MODULE_CATALOG = [
-      {
-        id: "SET",
-        title: "SET Test",
-        subtitle: "Kecepatan & Ketelitian Klerikal",
-        durationSec: 10 * 60,
-        type: "placeholder",
-        desc: "Tes kecepatan dan ketelitian kerja klerikal dengan norma terpisah berdasarkan jenis kelamin."
-      },
-      {
-        id: "SPM",
-        title: "SPM",
-        subtitle: "60 Soal Matriks Visual (Set A–E)",
-        durationSec: (typeof MODUL_SPM !== "undefined" && MODUL_SPM.durationSec) ? MODUL_SPM.durationSec : 20 * 60,
-        type: "spm-module",
-        desc: "Melengkapi bagian berlubang pada pola gambar matriks menggunakan potongan nomor yang paling tepat."
-      },
-      {
-        id: "TIU",
-        title: "TIU 5",
-        subtitle: "30 Soal Analogi Visual (6 Menit)",
-        durationSec: 6 * 60,
-        type: "placeholder",
-        desc: "Tes penalaran analogi gambar (modul_tiu.js)."
-      },
-      {
-        id: "DISC",
-        title: "DISC",
-        subtitle: "24 Kelompok Pernyataan (Most / Least)",
-        durationSec: 7 * 60,
-        type: "placeholder",
-        desc: "Pemetaan gaya perilaku kerja pada 4 dimensi D, I, S, dan C (modul_disc.js)."
-      },
-      {
-        id: "KRAEPELIN",
-        title: "Kraepelin",
-        subtitle: "50 Lajur Penjumlahan Vertikal",
-        durationSec: 12 * 60 + 30,
-        type: "placeholder",
-        desc: "Tes kecepatan, ketelitian, keajegan, dan ketahanan kerja (50 lajur × 28 baris)."
-      },
-      {
-        id: "PAPI",
-        title: "PAPI Kostick",
-        subtitle: "90 Pasang Pernyataan (20 Dimensi)",
-        durationSec: 15 * 60,
-        type: "placeholder",
-        desc: "Inventori kebutuhan dan peran kerja pada 20 dimensi PAPI Kostick."
-      },
-      {
-        id: "C4",
-        title: "C4 Mekanik",
-        subtitle: "68 Soal Pemahaman Mekanik",
-        durationSec: 30 * 60,
-        type: "placeholder",
-        desc: "Tes pemahaman prinsip mekanika dan logika kerja alat (modul_c4.js)."
-      }
-    ];
+    if (CFG.APP_TITLE) {
+      document.title = CFG.APP_TITLE;
+      const hdr = document.getElementById("appHeaderTitle");
+      if (hdr) hdr.textContent = CFG.APP_TITLE;
+    }
 
     // =========================================================================
     // STATE APLIKASI
@@ -348,23 +341,31 @@
         C4: "PENDING"
       },
       activeModuleId: null,
-      activeTimerSec: 0,
       isRuntimeActive: false,
       cheatStrikes: 0,
       lastStrikeReason: "Bersih",
-      spmDraft: null
+      drafts: {}
     };
 
     let runtimeTimerInterval = null;
+    let kpInterval = null;
+    let kpPauseTimeout = null;
     let isUnloading = false;
     let isGracePeriod = false;
     let awayAt = null;
 
-    function resolveImg(path) {
+    // =========================================================================
+    // HELPER & RESOLVER MODUL
+    // =========================================================================
+    function resolveImg(path, subFolder = "") {
       if (!path) return "";
       if (/^https?:\/\//i.test(path) || path.startsWith("images/")) return path;
-      if (path.toLowerCase().startsWith("spm_")) return "images/spm/" + path;
-      return "images/" + path;
+      const low = path.toLowerCase();
+      if (subFolder) return `images/${subFolder}/${path}`;
+      if (low.startsWith("spm_")) return `images/spm/${path}`;
+      if (low.startsWith("c4_")) return `images/c4/${path}`;
+      if (low.startsWith("tiu_")) return `images/tiu/${path}`;
+      return `images/${path}`;
     }
 
     function formatMMSS(sec) {
@@ -383,11 +384,16 @@
     function loadLocal() {
       try {
         const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (!raw) return null;
-        return JSON.parse(raw);
+        return raw ? JSON.parse(raw) : null;
       } catch (e) {
         return null;
       }
+    }
+
+    function clearAllTimers() {
+      if (runtimeTimerInterval) { clearInterval(runtimeTimerInterval); runtimeTimerInterval = null; }
+      if (kpInterval) { clearInterval(kpInterval); kpInterval = null; }
+      if (kpPauseTimeout) { clearTimeout(kpPauseTimeout); kpPauseTimeout = null; }
     }
 
     function showScreen(screenId) {
@@ -396,16 +402,34 @@
       if (target) target.classList.add("active");
 
       const inSession = Boolean(state.token) && screenId !== "screen-token" && screenId !== "screen-completed";
+      const allDone = MODULE_LIST.every(id => String(state.progress[id] || "").toUpperCase() === "DONE");
       document.getElementById("btnBackToHub").classList.toggle("hidden", !inSession || screenId === "screen-hub" || screenId === "screen-biodata");
-      document.getElementById("btnEndSessionTop").classList.toggle("hidden", !inSession);
+      document.getElementById("btnEndSessionTop").classList.toggle("hidden", !(inSession && allDone));
       document.getElementById("topTokenBadge").textContent = state.token
         ? `Token: ${state.token}${state.profile.name ? " • " + state.profile.name : ""}`
         : "Belum masuk sesi";
     }
 
-    function startGracePeriod(ms = 3000) {
+    function startGracePeriod(ms = GRACE_MS) {
       isGracePeriod = true;
       setTimeout(() => { isGracePeriod = false; }, ms);
+    }
+
+    function getModulePlugin(modId) {
+      if (modId === "SET") return typeof MODUL_SET !== "undefined" ? MODUL_SET : null;
+      if (modId === "SPM") return typeof MODUL_SPM !== "undefined" ? MODUL_SPM : null;
+      if (modId === "TIU") return typeof MODUL_TIU !== "undefined" ? MODUL_TIU : (window.TEST_MODULES && window.TEST_MODULES.TIU) || null;
+      if (modId === "DISC") return typeof MODUL_DISC !== "undefined" ? MODUL_DISC : (window.MODUL_DISC || (window.TEST_MODULES && window.TEST_MODULES.DISC) || null);
+      if (modId === "KRAEPELIN") return typeof KRAEPELIN_EXCEL_DATA !== "undefined" ? { matrix: KRAEPELIN_EXCEL_DATA } : (window.KRAEPELIN_EXCEL_DATA ? { matrix: window.KRAEPELIN_EXCEL_DATA } : null);
+      if (modId === "PAPI") {
+        if (typeof MODUL_PAPI !== "undefined") return MODUL_PAPI;
+        if (window.MODUL_PAPI) return window.MODUL_PAPI;
+        if (window.PAPI_ITEMS) return { items: window.PAPI_ITEMS };
+        if (window.PAPI_QUESTIONS) return { questions: window.PAPI_QUESTIONS };
+        return null;
+      }
+      if (modId === "C4") return (window.TEST_MODULES && window.TEST_MODULES.C4) || (typeof MODUL_C4 !== "undefined" ? MODUL_C4 : null);
+      return null;
     }
 
     // =========================================================================
@@ -420,6 +444,12 @@
       errEl.classList.add("hidden");
       if (!val) return;
 
+      if (!WEBHOOK_URL || WEBHOOK_URL.includes("PASTE_WEB_APP_URL")) {
+        errEl.textContent = "WEBHOOK_URL belum diisi di portal_config.js. Tempel URL Web App (/exec) terlebih dahulu.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
       btn.disabled = true;
       btn.textContent = "Memverifikasi...";
 
@@ -428,7 +458,7 @@
         const data = await res.json();
 
         if (!data.valid) {
-          errEl.textContent = data.message || "Token tidak valid atau sudah hangus.";
+          errEl.textContent = data.message || "Token tidak valid atau sudah hangus (VOID).";
           errEl.classList.remove("hidden");
           return;
         }
@@ -439,15 +469,7 @@
         if (data.session) {
           state.registered = Boolean(data.session.registered);
           if (data.session.profile) {
-            state.profile = {
-              nik: data.session.profile.nik || "",
-              name: data.session.profile.name || "",
-              email: data.session.profile.email || "",
-              nohp: data.session.profile.nohp || "",
-              gender: data.session.profile.gender || "",
-              pendidikan: data.session.profile.pendidikan || "",
-              posisi: data.session.profile.posisi || "Mekanik"
-            };
+            state.profile = Object.assign({}, state.profile, data.session.profile);
           }
           if (data.session.progress) {
             state.progress = Object.assign({}, state.progress, data.session.progress);
@@ -455,8 +477,10 @@
         }
 
         if (cached && cached.token === val) {
-          state.spmDraft = cached.spmDraft || null;
+          state.drafts = cached.drafts || {};
           state.cheatStrikes = Math.max(state.cheatStrikes, Number(cached.cheatStrikes || 0));
+        } else {
+          state.drafts = {};
         }
 
         saveLocal();
@@ -469,7 +493,7 @@
           openHubScreen();
         }
       } catch (err) {
-        errEl.textContent = "Gagal menghubungi server. Periksa koneksi internet dan URL WEBHOOK_URL.";
+        errEl.textContent = "Gagal menghubungi server. Periksa koneksi internet dan URL WEBHOOK_URL di portal_config.js.";
         errEl.classList.remove("hidden");
       } finally {
         btn.disabled = false;
@@ -528,10 +552,10 @@
     }
 
     // =========================================================================
-    // 3. HUB 7 MODUL
+    // 3. GALERI 7 MODUL (HUB)
     // =========================================================================
     function openHubScreen() {
-      if (runtimeTimerInterval) clearInterval(runtimeTimerInterval);
+      clearAllTimers();
       state.isRuntimeActive = false;
       state.activeModuleId = null;
       saveLocal();
@@ -540,15 +564,37 @@
       document.getElementById("hubCandidateMeta").textContent =
         `Token: ${state.token} • Gender: ${state.profile.gender || "-"} • Pendidikan: ${state.profile.pendidikan || "-"}`;
 
-      const doneCount = MODULE_CATALOG.filter(m => String(state.progress[m.id] || "").toUpperCase() === "DONE").length;
-      document.getElementById("hubProgressCount").textContent = `${doneCount} / ${MODULE_CATALOG.length}`;
+      const totalMods = MODULE_LIST.length;
+      const doneCount = MODULE_LIST.filter(id => String(state.progress[id] || "").toUpperCase() === "DONE").length;
+      const allDone = doneCount === totalMods;
+      document.getElementById("hubProgressCount").textContent = `${doneCount} / ${totalMods}`;
+
+      const btnFinish = document.getElementById("btnHubFinishSession");
+      const banner = document.getElementById("hubRuleBanner");
+      if (allDone) {
+        btnFinish.disabled = false;
+        btnFinish.textContent = "Selesai & Tutup Sesi ✓";
+        btnFinish.className = "px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition";
+        banner.className = "rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900 mb-6 flex items-center justify-between gap-3";
+        banner.innerHTML = `<span><strong>✓ Semua 7 Alat Tes Selesai!</strong> Silakan klik tombol <strong>Selesai &amp; Tutup Sesi</strong> di kanan atas untuk mengunci hasil akhir Anda.</span>`;
+      } else {
+        btnFinish.disabled = true;
+        btnFinish.textContent = `Wajib Selesai (${doneCount}/${totalMods})`;
+        btnFinish.className = "px-4 py-2.5 rounded-xl bg-slate-200 text-slate-500 cursor-not-allowed text-xs font-bold transition";
+        banner.className = "rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-3 text-xs text-blue-900 mb-6 flex items-center justify-between gap-3";
+        banner.innerHTML = `<span><strong>Bebas Urutan:</strong> Pilih tes mana saja yang ingin dikerjakan lebih dulu. Sisa <strong>${totalMods - doneCount} tes</strong> lagi wajib diselesaikan sebelum menutup sesi.</span>`;
+      }
 
       const grid = document.getElementById("moduleGrid");
       grid.innerHTML = "";
 
-      MODULE_CATALOG.forEach((mod, idx) => {
-        const status = String(state.progress[mod.id] || "PENDING").toUpperCase();
+      MODULE_LIST.forEach((modId) => {
+        const meta = MODULES_META[modId] || { code: modId, badge: modId, title: modId, subtitle: "", summary: "" };
+        const plugin = getModulePlugin(modId);
+        const status = String(state.progress[modId] || "PENDING").toUpperCase();
         const isDone = status === "DONE";
+        const isLoaded = Boolean(plugin);
+
         const card = document.createElement("div");
         card.className = `bg-white rounded-2xl border p-5 flex flex-col justify-between shadow-xs ${
           isDone ? "border-emerald-200 bg-emerald-50/20" : "border-slate-200"
@@ -557,26 +603,30 @@
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-extrabold mono text-slate-400">0${idx + 1} / ${mod.id}</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">${meta.badge || modId}</span>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                isDone ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"
-              }">${isDone ? "SELESAI" : "BELUM DIKERJAKAN"}</span>
+                isDone
+                  ? "bg-emerald-100 text-emerald-800"
+                  : isLoaded
+                    ? "bg-blue-50 text-blue-700"
+                    : "bg-amber-100 text-amber-800"
+              }">${isDone ? "✓ SELESAI" : isLoaded ? "SIAP DIKERJAKAN" : "MODUL BELUM ADA"}</span>
             </div>
-            <h3 class="text-base font-extrabold text-slate-900">${mod.title}</h3>
-            <div class="text-xs font-semibold text-blue-700 mt-0.5 mb-2">${mod.subtitle}</div>
-            <p class="text-xs text-slate-500 leading-relaxed mb-4">${mod.desc}</p>
+            <h3 class="text-base font-extrabold text-slate-900">${meta.title}</h3>
+            <div class="text-xs font-semibold text-blue-700 mt-0.5 mb-2">${meta.subtitle}</div>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">${meta.summary || ""}</p>
           </div>
           <button
             type="button"
             ${isDone ? "disabled" : ""}
-            onclick="openInstruction('${mod.id}')"
+            onclick="openInstruction('${modId}')"
             class="w-full py-2.5 px-4 rounded-xl text-xs font-bold transition ${
               isDone
                 ? "bg-emerald-100 text-emerald-800 cursor-default"
                 : "bg-slate-900 hover:bg-blue-700 text-white"
             }"
           >
-            ${isDone ? "✓ Sudah Tersimpan" : "Buka Petunjuk Tes →"}
+            ${isDone ? "✓ Sudah Tersimpan" : "Kerjakan Tes Ini →"}
           </button>
         `;
         grid.appendChild(card);
@@ -586,102 +636,233 @@
     }
 
     // =========================================================================
-    // 4. INSTRUKSI & MULAI MODUL
+    // 4. PETUNJUK MODUL
     // =========================================================================
     function openInstruction(modId) {
-      const mod = MODULE_CATALOG.find(m => m.id === modId);
-      if (!mod) return;
+      const meta = MODULES_META[modId];
+      const plugin = getModulePlugin(modId);
+      if (!meta) return;
 
-      state.activeModuleId = mod.id;
+      state.activeModuleId = modId;
       saveLocal();
 
-      document.getElementById("instCodeBadge").textContent = mod.id;
-      document.getElementById("instTitle").textContent = mod.title;
-      document.getElementById("instSubtitle").textContent = mod.subtitle;
-      document.getElementById("instDurationBadge").textContent = `Durasi: ${formatMMSS(mod.durationSec)}`;
+      document.getElementById("instCodeBadge").textContent = meta.badge || modId;
+      document.getElementById("instTitle").textContent = meta.title;
+      document.getElementById("instSubtitle").textContent = meta.subtitle;
 
-      if (mod.id === "SPM" && typeof MODUL_SPM !== "undefined" && MODUL_SPM.instructionHTML) {
-        document.getElementById("instBody").innerHTML = MODUL_SPM.instructionHTML;
+      const durText = modId === "KRAEPELIN"
+        ? `${meta.totalCols || 50} Lajur × ${meta.secPerCol || 15}d`
+        : `Durasi: ${formatMMSS(meta.durationSec || 600)}`;
+      document.getElementById("instDurationBadge").textContent = durText;
+
+      let html = "";
+      if (plugin && plugin.instructionHTML) {
+        html = plugin.instructionHTML;
       } else {
-        document.getElementById("instBody").innerHTML = `<p>${mod.desc}</p>`;
+        const rulesHtml = (meta.rules || []).map(r => `<li>${r}</li>`).join("");
+        html = `<p>${meta.summary || ""}</p><ul style="padding-left:18px; margin:10px 0 0 0; font-size:0.9rem; line-height:1.55;">${rulesHtml}</ul>`;
+      }
+      if (!plugin) {
+        html += `<div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+          Perhatian: File skrip untuk modul <strong>${modId}</strong> belum ditemukan di repositori. Pastikan file modul sudah diunggah agar soal dapat dimuat.
+        </div>`;
+      }
+      document.getElementById("instBody").innerHTML = html;
+
+      // Khusus Kraepelin: tampilkan 3 latihan wajib
+      const kpBox = document.getElementById("kraepelinPracticeBox");
+      const btnStart = document.getElementById("btnStartModule");
+      if (modId === "KRAEPELIN" && plugin) {
+        kpBox.classList.remove("hidden");
+        document.getElementById("kpPrac0").value = "";
+        document.getElementById("kpPrac1").value = "";
+        document.getElementById("kpPrac2").value = "";
+        document.getElementById("kpPracStatus").textContent = "Isi ketiga latihan dengan benar (5, 3, 7) untuk mengaktifkan tombol Mulai Tes.";
+        document.getElementById("kpPracStatus").className = "text-xs font-bold text-amber-700 mt-3 text-center";
+        btnStart.disabled = true;
+      } else {
+        kpBox.classList.add("hidden");
+        btnStart.disabled = !plugin;
       }
 
       showScreen("screen-instruction");
     }
 
-    function beginActiveModule(resumeRemainingSec = null) {
-      const mod = MODULE_CATALOG.find(m => m.id === state.activeModuleId);
-      if (!mod) return openHubScreen();
-
-      if (mod.id === "SPM" && typeof MODUL_SPM !== "undefined") {
-        if (!state.spmDraft) {
-          state.spmDraft = {
-            qIdx: 0,
-            answers: {},
-            remainingSec: resumeRemainingSec !== null ? resumeRemainingSec : mod.durationSec
-          };
-        } else if (resumeRemainingSec !== null) {
-          state.spmDraft.remainingSec = resumeRemainingSec;
-        }
-        state.isRuntimeActive = true;
-        saveLocal();
-        showScreen("screen-runtime");
-        startGracePeriod(3000);
-        renderSpmRuntime();
-        return;
+    function checkKraepelinPractice() {
+      const v0 = document.getElementById("kpPrac0").value.trim();
+      const v1 = document.getElementById("kpPrac1").value.trim();
+      const v2 = document.getElementById("kpPrac2").value.trim();
+      const ok = (v0 === "5" && v1 === "3" && v2 === "7");
+      const st = document.getElementById("kpPracStatus");
+      const btn = document.getElementById("btnStartModule");
+      if (ok) {
+        st.textContent = "✓ Ketiga contoh benar! Silakan klik Mulai Tes Sekarang.";
+        st.className = "text-xs font-bold text-emerald-700 mt-3 text-center";
+        btn.disabled = false;
+      } else {
+        st.textContent = "Isi ketiga latihan dengan benar (5, 3, 7) untuk mengaktifkan tombol Mulai Tes.";
+        st.className = "text-xs font-bold text-amber-700 mt-3 text-center";
+        btn.disabled = true;
       }
+    }
 
-      // Placeholder aman untuk modul yang belum terpasang skripnya
-      document.getElementById("runtimeModuleTitle").textContent = `${mod.title} (${mod.id})`;
-      document.getElementById("runtimeProgressText").textContent = "Modul belum dihubungkan ke file skrip";
-      document.getElementById("runtimeTimerBox").textContent = formatMMSS(mod.durationSec);
-      document.getElementById("moduleStage").innerHTML = `
-        <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-amber-200 p-6 text-center">
-          <div class="text-base font-extrabold text-amber-800 mb-2">Modul ${mod.title} Belum Terpasang</div>
-          <p class="text-sm text-slate-600 mb-4">File modul untuk <strong>${mod.id}</strong> belum dimuat di halaman ini. Anda dapat kembali ke daftar tes dan mengerjakan modul yang tersedia.</p>
-          <button type="button" onclick="openHubScreen()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">
-            Kembali ke Daftar Tes
-          </button>
-        </div>
-      `;
+    function beginActiveModule() {
+      const modId = state.activeModuleId;
+      const meta = MODULES_META[modId];
+      const plugin = getModulePlugin(modId);
+      if (!meta || !plugin) return openHubScreen();
+
+      clearAllTimers();
+      state.isRuntimeActive = true;
+      document.getElementById("btnSubmitCurrentModule").classList.remove("hidden");
       showScreen("screen-runtime");
+      startGracePeriod(GRACE_MS);
+
+      if (modId === "SET") return startSetRuntime(meta, plugin);
+      if (modId === "SPM") return startSpmRuntime(meta, plugin);
+      if (modId === "TIU") return startMcImageRuntime("TIU", meta, plugin, "tiu");
+      if (modId === "C4")  return startMcImageRuntime("C4", meta, plugin, "c4");
+      if (modId === "DISC") return startDiscRuntime(meta, plugin);
+      if (modId === "PAPI") return startPapiRuntime(meta, plugin);
+      if (modId === "KRAEPELIN") return startKraepelinRuntime(meta, plugin);
+    }
+
+    function startCountdown(draftObj, onExpire) {
+      if (runtimeTimerInterval) clearInterval(runtimeTimerInterval);
+      document.getElementById("runtimeTimerBox").textContent = formatMMSS(draftObj.remainingSec);
+      runtimeTimerInterval = setInterval(() => {
+        draftObj.remainingSec = Math.max(0, Number(draftObj.remainingSec || 0) - 1);
+        document.getElementById("runtimeTimerBox").textContent = formatMMSS(draftObj.remainingSec);
+        saveLocal();
+        if (draftObj.remainingSec <= 0) {
+          clearInterval(runtimeTimerInterval);
+          onExpire();
+        }
+      }, 1000);
     }
 
     // =========================================================================
-    // 5. RUNTIME MODUL SPM (60 SOAL A1 - E12)
+    // 5A. RUNTIME SET TEST (90 SOAL HITUNG CEPAT, 5 MENIT, 3 KOLOM)
     // =========================================================================
-    function renderSpmRuntime() {
-      if (runtimeTimerInterval) clearInterval(runtimeTimerInterval);
-      if (typeof MODUL_SPM === "undefined" || !state.spmDraft) return;
+    function startSetRuntime(meta, plugin) {
+      const questions = plugin.getQuestions ? plugin.getQuestions() : (plugin.questions || []);
+      if (!state.drafts.SET) {
+        state.drafts.SET = {
+          answers: {},
+          remainingSec: meta.durationSec || 300
+        };
+      }
+      const draft = state.drafts.SET;
+      saveLocal();
 
-      const questions = MODUL_SPM.getQuestions();
-      const draft = state.spmDraft;
-      const total = questions.length;
-      draft.qIdx = Math.max(0, Math.min(total - 1, Number(draft.qIdx || 0)));
+      document.getElementById("runtimeModuleTitle").textContent = meta.title;
+      startCountdown(draft, () => submitSetModule("Waktu Habis"));
+      renderSetBoard(questions, draft);
+    }
 
-      document.getElementById("runtimeModuleTitle").textContent = MODUL_SPM.name;
-      document.getElementById("runtimeProgressText").textContent = `Soal ${draft.qIdx + 1} dari ${total}`;
-      document.getElementById("runtimeTimerBox").textContent = formatMMSS(draft.remainingSec);
+    function renderSetBoard(questions, draft) {
+      const answeredCount = Object.values(draft.answers).filter(v => String(v || "").trim() !== "").length;
+      document.getElementById("runtimeProgressText").textContent = `Terjawab: ${answeredCount} / ${questions.length} soal`;
 
-      runtimeTimerInterval = setInterval(() => {
-        draft.remainingSec = Math.max(0, Number(draft.remainingSec || 0) - 1);
-        document.getElementById("runtimeTimerBox").textContent = formatMMSS(draft.remainingSec);
-        saveLocal();
-        if (draft.remainingSec <= 0) {
-          clearInterval(runtimeTimerInterval);
-          submitSpmResult("Waktu Habis");
-        }
-      }, 1000);
+      const cols = [questions.slice(0, 30), questions.slice(30, 60), questions.slice(60, 90)];
+      const colHtml = cols.map((chunk, cIdx) => {
+        const rows = chunk.map(item => {
+          const idx = item.no - 1;
+          const val = draft.answers[idx] !== undefined ? draft.answers[idx] : "";
+          return `
+            <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-lg border border-slate-100 hover:bg-slate-50">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 text-xs font-bold mono text-slate-400">${item.no}.</span>
+                <span class="text-sm font-bold mono text-slate-800">${item.q}</span>
+              </div>
+              <input
+                id="setInp_${idx}"
+                type="text"
+                inputmode="numeric"
+                value="${val}"
+                oninput="updateSetAnswer(${idx}, this.value)"
+                onkeydown="handleSetKey(event, ${idx}, ${questions.length})"
+                class="w-20 px-2 py-1 text-right rounded-md border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none mono text-sm font-bold"
+              />
+            </div>
+          `;
+        }).join("");
 
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700 border-b border-slate-100 pb-2 mb-2">
+              Kolom ${cIdx + 1} (No. ${cIdx * 30 + 1} – ${Math.min((cIdx + 1) * 30, questions.length)})
+            </div>
+            <div class="space-y-1">${rows}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("moduleStage").innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">${colHtml}</div>
+        <div class="flex justify-end">
+          <button type="button" onclick="manualSubmitCurrentModule()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+            Kirim Jawaban SET Test ✓
+          </button>
+        </div>
+      `;
+    }
+
+    function updateSetAnswer(idx, val) {
+      if (!state.drafts.SET) return;
+      state.drafts.SET.answers[idx] = val;
+      saveLocal();
+      const total = getModulePlugin("SET").getQuestions().length;
+      const answeredCount = Object.values(state.drafts.SET.answers).filter(v => String(v || "").trim() !== "").length;
+      document.getElementById("runtimeProgressText").textContent = `Terjawab: ${answeredCount} / ${total} soal`;
+    }
+
+    function handleSetKey(ev, idx, total) {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        const next = document.getElementById(`setInp_${idx + 1}`);
+        if (next) { next.focus(); next.select(); }
+      }
+    }
+
+    async function submitSetModule(statusNote = "Selesai Normal") {
+      clearAllTimers();
+      const plugin = getModulePlugin("SET");
+      const draft = state.drafts.SET || { answers: {} };
+      const scored = plugin.score(draft.answers, state.profile.gender);
+      delete state.drafts.SET;
+      await finalizeModuleSubmission("SET", scored, draft.answers, statusNote,
+        `Raw Score: ${scored.rawScore} / ${scored.totalQuestions} (${scored.percentage}) • WS: ${scored.ws} • Kategori: ${scored.label}`
+      );
+    }
+
+    // =========================================================================
+    // 5B. RUNTIME SPM (60 SOAL MATRIKS VISUAL, 25 MENIT)
+    // =========================================================================
+    function startSpmRuntime(meta, plugin) {
+      if (!state.drafts.SPM) {
+        state.drafts.SPM = {
+          qIdx: 0,
+          answers: {},
+          remainingSec: meta.durationSec || 1500
+        };
+      }
+      const draft = state.drafts.SPM;
+      saveLocal();
+      document.getElementById("runtimeModuleTitle").textContent = meta.title;
+      startCountdown(draft, () => submitSpmModule("Waktu Habis"));
       drawSpmQuestion();
     }
 
     function drawSpmQuestion() {
-      const questions = MODUL_SPM.getQuestions();
-      const draft = state.spmDraft;
+      const plugin = getModulePlugin("SPM");
+      const questions = plugin.getQuestions();
+      const draft = state.drafts.SPM;
+      draft.qIdx = Math.max(0, Math.min(questions.length - 1, Number(draft.qIdx || 0)));
       const q = questions[draft.qIdx];
       const currentAns = draft.answers[draft.qIdx] || "";
-      const imgSrc = resolveImg(q.image);
+      const primarySrc = resolveImg(q.image, "spm");
+      const fallbackSrc = `images/${q.image}`;
 
       document.getElementById("runtimeProgressText").textContent = `Soal ${draft.qIdx + 1} dari ${questions.length} (${q.code})`;
 
@@ -696,9 +877,7 @@
                 ? "bg-blue-700 text-white border-blue-800 shadow-xs"
                 : "bg-white hover:bg-slate-50 text-slate-800 border-slate-300"
             }"
-          >
-            ${opt}
-          </button>
+          >${opt}</button>
         `;
       }).join("");
 
@@ -710,15 +889,9 @@
             type="button"
             onclick="jumpSpmQuestion(${idx})"
             class="w-8 h-8 rounded-lg text-xs font-bold mono transition ${
-              isCur
-                ? "bg-slate-900 text-white"
-                : isAns
-                  ? "bg-blue-100 text-blue-800 border border-blue-300"
-                  : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+              isCur ? "bg-slate-900 text-white" : isAns ? "bg-blue-100 text-blue-800 border border-blue-300" : "bg-slate-100 text-slate-500 hover:bg-slate-200"
             }"
-          >
-            ${idx + 1}
-          </button>
+          >${idx + 1}</button>
         `;
       }).join("");
 
@@ -728,120 +901,618 @@
             <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Kode Soal: ${q.code}</span>
             <span class="text-xs font-semibold text-slate-500">Terjawab: ${Object.values(draft.answers).filter(Boolean).length} / ${questions.length}</span>
           </div>
-
           <p class="text-sm font-semibold text-slate-800 mb-4">${q.q}</p>
-
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-5 flex flex-col items-center justify-center min-h-[260px]">
             <img
-              src="${imgSrc}"
+              src="${primarySrc}"
               alt="${q.code}"
-              onerror="this.style.display='none'; document.getElementById('spmImgErr').classList.remove('hidden');"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${fallbackSrc}';}else{this.style.display='none';document.getElementById('spmImgErr').classList.remove('hidden');}"
               class="max-h-[460px] w-auto object-contain rounded bg-white"
             />
             <div id="spmImgErr" class="hidden text-xs font-semibold text-rose-600 py-8 text-center">
-              Gambar <strong>${imgSrc}</strong> belum ditemukan di repositori.<br/>
-              Pastikan file sudah diunggah ke folder <code>images/spm/</code>.
+              Gambar <strong>${primarySrc}</strong> belum ditemukan di repositori.
             </div>
           </div>
-
           <div class="mb-6">
             <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Pilih Nomor Jawaban:</div>
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
-              ${optionButtons}
-            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">${optionButtons}</div>
           </div>
-
           <div class="flex items-center justify-between border-t border-slate-100 pt-4 gap-3">
-            <button
-              type="button"
-              ${draft.qIdx === 0 ? "disabled" : ""}
-              onclick="moveSpmQuestion(-1)"
-              class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-50 transition"
-            >
-              &larr; Sebelumnya
-            </button>
-
+            <button type="button" ${draft.qIdx === 0 ? "disabled" : ""} onclick="moveSpmQuestion(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-50 transition">&larr; Sebelumnya</button>
             ${draft.qIdx < questions.length - 1
-              ? `<button type="button" onclick="moveSpmQuestion(1)" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-                   Berikutnya &rarr;
-                 </button>`
-              : `<button type="button" onclick="manualSubmitCurrentModule()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                   Kirim Hasil SPM ✓
-                 </button>`
+              ? `<button type="button" onclick="moveSpmQuestion(1)" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Berikutnya &rarr;</button>`
+              : `<button type="button" onclick="manualSubmitCurrentModule()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Kirim Hasil SPM ✓</button>`
             }
           </div>
-
-          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
-            ${navMap}
-          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">${navMap}</div>
         </div>
       `;
     }
 
     function pickSpmOption(val) {
-      if (!state.spmDraft) return;
-      state.spmDraft.answers[state.spmDraft.qIdx] = String(val);
+      state.drafts.SPM.answers[state.drafts.SPM.qIdx] = String(val);
       saveLocal();
       drawSpmQuestion();
     }
-
     function moveSpmQuestion(delta) {
-      if (!state.spmDraft) return;
-      const total = MODUL_SPM.getQuestions().length;
-      state.spmDraft.qIdx = Math.max(0, Math.min(total - 1, state.spmDraft.qIdx + delta));
+      const total = getModulePlugin("SPM").getQuestions().length;
+      state.drafts.SPM.qIdx = Math.max(0, Math.min(total - 1, state.drafts.SPM.qIdx + delta));
       saveLocal();
       drawSpmQuestion();
     }
-
     function jumpSpmQuestion(idx) {
-      if (!state.spmDraft) return;
-      state.spmDraft.qIdx = idx;
+      state.drafts.SPM.qIdx = idx;
       saveLocal();
       drawSpmQuestion();
     }
 
+    async function submitSpmModule(statusNote = "Selesai Normal") {
+      clearAllTimers();
+      const plugin = getModulePlugin("SPM");
+      const draft = state.drafts.SPM || { answers: {} };
+      const scored = plugin.score(draft.answers);
+      delete state.drafts.SPM;
+      await finalizeModuleSubmission("SPM", scored, draft.answers, statusNote,
+        `Raw Score: ${scored.rawScore} / ${scored.totalQuestions} (${scored.percentage}) • Kategori: ${scored.label} (P${scored.persentil})`
+      );
+    }
+
+    // =========================================================================
+    // 5C. RUNTIME TIU 5 (30 SOAL) & C4 MEKANIK (68 SOAL)
+    // =========================================================================
+    function startMcImageRuntime(modId, meta, plugin, subFolder) {
+      if (!state.drafts[modId]) {
+        state.drafts[modId] = {
+          qIdx: 0,
+          answers: {},
+          remainingSec: meta.durationSec || (plugin.durationSec || 600)
+        };
+      }
+      const draft = state.drafts[modId];
+      saveLocal();
+      document.getElementById("runtimeModuleTitle").textContent = meta.title;
+      startCountdown(draft, () => submitMcImageModule(modId, "Waktu Habis"));
+      drawMcImageQuestion(modId, subFolder);
+    }
+
+    function drawMcImageQuestion(modId, subFolder) {
+      const plugin = getModulePlugin(modId);
+      const questions = plugin.questions || [];
+      const draft = state.drafts[modId];
+      draft.qIdx = Math.max(0, Math.min(questions.length - 1, Number(draft.qIdx || 0)));
+      const q = questions[draft.qIdx];
+      const currentAns = draft.answers[draft.qIdx] || "";
+      const primarySrc = q.image ? resolveImg(q.image, subFolder) : "";
+      const fallbackSrc = q.image ? `images/${q.image}` : "";
+
+      document.getElementById("runtimeProgressText").textContent = `Soal ${draft.qIdx + 1} dari ${questions.length}`;
+
+      const opts = q.options || (modId === "C4" ? ["A", "B", "C"] : ["A", "B", "C", "D", "E"]);
+      const optButtons = opts.map(opt => {
+        const selected = String(currentAns).toUpperCase() === String(opt).toUpperCase();
+        return `
+          <button
+            type="button"
+            onclick="pickMcImageOption('${modId}', '${subFolder}', '${opt}')"
+            class="py-3.5 px-5 rounded-xl border-2 text-sm font-extrabold transition ${
+              selected
+                ? "bg-blue-700 text-white border-blue-800 shadow-xs"
+                : "bg-white hover:bg-slate-50 text-slate-800 border-slate-300"
+            }"
+          >Pilihan ${opt}</button>
+        `;
+      }).join("");
+
+      const navMap = questions.map((_, idx) => {
+        const isCur = idx === draft.qIdx;
+        const isAns = Boolean(draft.answers[idx]);
+        return `
+          <button
+            type="button"
+            onclick="jumpMcImageQuestion('${modId}', '${subFolder}', ${idx})"
+            class="w-8 h-8 rounded-lg text-xs font-bold mono transition ${
+              isCur ? "bg-slate-900 text-white" : isAns ? "bg-blue-100 text-blue-800 border border-blue-300" : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+            }"
+          >${idx + 1}</button>
+        `;
+      }).join("");
+
+      document.getElementById("moduleStage").innerHTML = `
+        <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Nomor ${q.no || (draft.qIdx + 1)}</span>
+            <span class="text-xs font-semibold text-slate-500">Terjawab: ${Object.values(draft.answers).filter(Boolean).length} / ${questions.length}</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-800 mb-4">${q.q || `Soal No. ${draft.qIdx + 1}`}</p>
+          ${primarySrc ? `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-5 flex flex-col items-center justify-center min-h-[220px]">
+              <img
+                src="${primarySrc}"
+                alt="Soal ${draft.qIdx + 1}"
+                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${fallbackSrc}';}else{this.style.display='none';}"
+                class="max-h-[420px] w-auto object-contain rounded bg-white"
+              />
+            </div>
+          ` : ""}
+          <div class="grid grid-cols-2 sm:grid-cols-${Math.min(opts.length, 5)} gap-2.5 mb-6">${optButtons}</div>
+          <div class="flex items-center justify-between border-t border-slate-100 pt-4 gap-3">
+            <button type="button" ${draft.qIdx === 0 ? "disabled" : ""} onclick="moveMcImageQuestion('${modId}', '${subFolder}', -1)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-50 transition">&larr; Sebelumnya</button>
+            ${draft.qIdx < questions.length - 1
+              ? `<button type="button" onclick="moveMcImageQuestion('${modId}', '${subFolder}', 1)" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Berikutnya &rarr;</button>`
+              : `<button type="button" onclick="manualSubmitCurrentModule()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Kirim Hasil ${modId} ✓</button>`
+            }
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">${navMap}</div>
+        </div>
+      `;
+    }
+
+    function pickMcImageOption(modId, subFolder, val) {
+      state.drafts[modId].answers[state.drafts[modId].qIdx] = String(val);
+      saveLocal();
+      drawMcImageQuestion(modId, subFolder);
+    }
+    function moveMcImageQuestion(modId, subFolder, delta) {
+      const total = (getModulePlugin(modId).questions || []).length;
+      state.drafts[modId].qIdx = Math.max(0, Math.min(total - 1, state.drafts[modId].qIdx + delta));
+      saveLocal();
+      drawMcImageQuestion(modId, subFolder);
+    }
+    function jumpMcImageQuestion(modId, subFolder, idx) {
+      state.drafts[modId].qIdx = idx;
+      saveLocal();
+      drawMcImageQuestion(modId, subFolder);
+    }
+
+    async function submitMcImageModule(modId, statusNote = "Selesai Normal") {
+      clearAllTimers();
+      const plugin = getModulePlugin(modId);
+      const draft = state.drafts[modId] || { answers: {} };
+      const scored = plugin.evaluate ? plugin.evaluate(draft.answers) : (plugin.score ? plugin.score(draft.answers) : { rawScore: 0 });
+      delete state.drafts[modId];
+      await finalizeModuleSubmission(modId, scored, draft.answers, statusNote,
+        `Raw Score: ${scored.rawScore} / ${scored.totalQuestions || "-"} (${scored.percentage || "-"})`
+      );
+    }
+
+    // =========================================================================
+    // 5D. RUNTIME DISC (24 KELOMPOK MOST / LEAST, 7 MENIT)
+    // =========================================================================
+    function startDiscRuntime(meta, plugin) {
+      if (!state.drafts.DISC) {
+        state.drafts.DISC = {
+          answers: {},
+          remainingSec: meta.durationSec || 420
+        };
+      }
+      const draft = state.drafts.DISC;
+      saveLocal();
+      document.getElementById("runtimeModuleTitle").textContent = meta.title;
+      startCountdown(draft, () => submitDiscModule("Waktu Habis"));
+      renderDiscBoard(plugin.items || plugin.questions || [], draft);
+    }
+
+    function renderDiscBoard(items, draft) {
+      const completeCount = items.filter((_, i) => draft.answers[i] && draft.answers[i].mostIdx !== undefined && draft.answers[i].leastIdx !== undefined).length;
+      document.getElementById("runtimeProgressText").textContent = `Lengkap: ${completeCount} / ${items.length} kelompok`;
+
+      const blocks = items.map((item, idx) => {
+        const ans = draft.answers[idx] || {};
+        const rows = (item.rows || []).map((txt, rIdx) => {
+          const isMost = ans.mostIdx === rIdx;
+          const isLeast = ans.leastIdx === rIdx;
+          return `
+            <tr class="border-t border-slate-100 hover:bg-slate-50/70">
+              <td class="py-2.5 px-3 text-sm text-slate-800">${txt}</td>
+              <td class="py-2 px-2 text-center w-20">
+                <button type="button" onclick="pickDiscChoice(${idx}, 'most', ${rIdx})"
+                  class="w-9 h-9 rounded-lg font-extrabold text-xs border-2 transition ${
+                    isMost ? "bg-blue-700 text-white border-blue-800" : "bg-white text-slate-600 border-slate-300 hover:border-blue-500"
+                  }">P</button>
+              </td>
+              <td class="py-2 px-2 text-center w-20">
+                <button type="button" onclick="pickDiscChoice(${idx}, 'least', ${rIdx})"
+                  class="w-9 h-9 rounded-lg font-extrabold text-xs border-2 transition ${
+                    isLeast ? "bg-rose-600 text-white border-rose-700" : "bg-white text-slate-600 border-slate-300 hover:border-rose-500"
+                  }">K</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-white rounded-2xl border ${ans.mostIdx !== undefined && ans.leastIdx !== undefined ? "border-emerald-200" : "border-slate-200"} overflow-hidden shadow-xs">
+            <div class="bg-slate-50 px-4 py-2 border-b border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-700">Kelompok #${item.id || (idx + 1)}</span>
+              <span class="text-[11px] font-semibold ${ans.mostIdx !== undefined && ans.leastIdx !== undefined ? "text-emerald-700" : "text-slate-400"}">
+                ${ans.mostIdx !== undefined && ans.leastIdx !== undefined ? "✓ Lengkap" : "Pilih 1 P & 1 K"}
+              </span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="text-[11px] uppercase tracking-wider text-slate-400 bg-white">
+                  <th class="py-1.5 px-3">Pernyataan</th>
+                  <th class="py-1.5 px-2 text-center">P (Most)</th>
+                  <th class="py-1.5 px-2 text-center">K (Least)</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("moduleStage").innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">${blocks}</div>
+        <div class="flex justify-end">
+          <button type="button" onclick="manualSubmitCurrentModule()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+            Kirim Jawaban DISC ✓
+          </button>
+        </div>
+      `;
+    }
+
+    function pickDiscChoice(qIdx, kind, rowIdx) {
+      const draft = state.drafts.DISC;
+      if (!draft.answers[qIdx]) draft.answers[qIdx] = {};
+      if (kind === "most") {
+        draft.answers[qIdx].mostIdx = rowIdx;
+        if (draft.answers[qIdx].leastIdx === rowIdx) delete draft.answers[qIdx].leastIdx;
+      } else {
+        draft.answers[qIdx].leastIdx = rowIdx;
+        if (draft.answers[qIdx].mostIdx === rowIdx) delete draft.answers[qIdx].mostIdx;
+      }
+      saveLocal();
+      const items = getModulePlugin("DISC").items || getModulePlugin("DISC").questions || [];
+      renderDiscBoard(items, draft);
+    }
+
+    async function submitDiscModule(statusNote = "Selesai Normal") {
+      clearAllTimers();
+      const draft = state.drafts.DISC || { answers: {} };
+      delete state.drafts.DISC;
+      await finalizeModuleSubmission("DISC", { status: "RECORDED" }, draft.answers, statusNote,
+        "24 kelompok pernyataan DISC telah direkam dan dikalkulasi ke 3 grafik (Mask, Core, Mirror)."
+      );
+    }
+
+    // =========================================================================
+    // 5E. RUNTIME PAPI KOSTICK (90 PASANG A/B, 15 MENIT)
+    // =========================================================================
+    function startPapiRuntime(meta, plugin) {
+      if (!state.drafts.PAPI) {
+        state.drafts.PAPI = {
+          answers: {},
+          remainingSec: meta.durationSec || 900
+        };
+      }
+      const draft = state.drafts.PAPI;
+      saveLocal();
+      document.getElementById("runtimeModuleTitle").textContent = meta.title;
+      startCountdown(draft, () => submitPapiModule("Waktu Habis"));
+      renderPapiBoard(plugin.items || plugin.questions || [], draft);
+    }
+
+    function renderPapiBoard(items, draft) {
+      const answeredCount = Object.values(draft.answers).filter(Boolean).length;
+      document.getElementById("runtimeProgressText").textContent = `Terjawab: ${answeredCount} / ${items.length} pasang`;
+
+      const listHtml = items.map((item, idx) => {
+        const no = item.no || item.id || (idx + 1);
+        const textA = item.a || item.A || (item.options && item.options[0]) || "";
+        const textB = item.b || item.B || (item.options && item.options[1]) || "";
+        const cur = draft.answers[idx] || "";
+        return `
+          <div id="papiCard_${idx}" class="bg-white rounded-2xl border ${cur ? "border-blue-200" : "border-slate-200"} p-4 shadow-xs">
+            <div class="text-xs font-extrabold mono text-slate-400 mb-2">Nomor ${no}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" onclick="pickPapiOption(${idx}, 'A')"
+                class="p-3 rounded-xl border-2 text-left text-xs sm:text-sm font-semibold transition flex items-start gap-2.5 ${
+                  cur === "A" ? "bg-blue-700 text-white border-blue-800" : "bg-white hover:bg-slate-50 text-slate-800 border-slate-200"
+                }">
+                <span class="font-extrabold mono shrink-0">A.</span>
+                <span>${textA}</span>
+              </button>
+              <button type="button" onclick="pickPapiOption(${idx}, 'B')"
+                class="p-3 rounded-xl border-2 text-left text-xs sm:text-sm font-semibold transition flex items-start gap-2.5 ${
+                  cur === "B" ? "bg-blue-700 text-white border-blue-800" : "bg-white hover:bg-slate-50 text-slate-800 border-slate-200"
+                }">
+                <span class="font-extrabold mono shrink-0">B.</span>
+                <span>${textB}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("moduleStage").innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-3 mb-6">${listHtml}</div>
+        <div class="max-w-4xl mx-auto flex justify-end">
+          <button type="button" onclick="manualSubmitCurrentModule()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+            Kirim Jawaban PAPI Kostick ✓
+          </button>
+        </div>
+      `;
+    }
+
+    function pickPapiOption(idx, choice) {
+      const draft = state.drafts.PAPI;
+      draft.answers[idx] = choice;
+      saveLocal();
+      const items = getModulePlugin("PAPI").items || getModulePlugin("PAPI").questions || [];
+      renderPapiBoard(items, draft);
+    }
+
+    async function submitPapiModule(statusNote = "Selesai Normal") {
+      clearAllTimers();
+      const draft = state.drafts.PAPI || { answers: {} };
+      delete state.drafts.PAPI;
+      await finalizeModuleSubmission("PAPI", { status: "RECORDED" }, draft.answers, statusNote,
+        "90 pasang pernyataan PAPI Kostick telah direkam dan dipetakan ke 20 dimensi Radar Chart."
+      );
+    }
+
+    // =========================================================================
+    // 5F. RUNTIME KRAEPELIN (50 LAJUR x 28 ANGKA, 15 DETIK/LAJUR, BOTTOM-UP)
+    // =========================================================================
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    function startKraepelinRuntime(meta, plugin) {
+      const matrix = plugin.matrix || [];
+      const totalCols = matrix.length || 50;
+      const secPerCol = Number(meta.secPerCol || 15);
+      const pauseMs = Number(meta.transitionPauseMs || 1500);
+
+      if (!state.drafts.KRAEPELIN) {
+        state.drafts.KRAEPELIN = {
+          colIdx: 0,
+          pairIdx: 0,
+          colSecLeft: secPerCol,
+          inPause: false,
+          colCorrect: Array(totalCols).fill(0),
+          colAnswered: Array(totalCols).fill(0),
+          colErrors: Array(totalCols).fill(0),
+          rawInputs: {}
+        };
+      }
+      const kp = state.drafts.KRAEPELIN;
+      document.getElementById("btnSubmitCurrentModule").classList.add("hidden");
+      document.getElementById("runtimeModuleTitle").textContent = meta.title;
+
+      function tickColumn() {
+        if (kp.inPause) return;
+        document.getElementById("runtimeProgressText").textContent = `Lajur ${kp.colIdx + 1} dari ${totalCols} • Operasi ke-${kp.pairIdx + 1}/27`;
+        document.getElementById("runtimeTimerBox").textContent = `${String(kp.colSecLeft).padStart(2, "0")} dtk`;
+
+        if (kp.colSecLeft <= 0) {
+          playChime();
+          if (kp.colIdx + 1 >= totalCols) {
+            submitKraepelinModule("Selesai 50 Lajur");
+            return;
+          }
+          kp.inPause = true;
+          kp.colIdx += 1;
+          kp.pairIdx = 0;
+          kp.colSecLeft = secPerCol;
+          saveLocal();
+          drawKraepelinPause(kp.colIdx + 1, totalCols);
+          kpPauseTimeout = setTimeout(() => {
+            kp.inPause = false;
+            saveLocal();
+            drawKraepelinActive(matrix, kp, totalCols);
+          }, pauseMs);
+          return;
+        }
+        kp.colSecLeft -= 1;
+        saveLocal();
+      }
+
+      drawKraepelinActive(matrix, kp, totalCols);
+      kpInterval = setInterval(tickColumn, 1000);
+    }
+
+    function drawKraepelinPause(nextColNo, totalCols) {
+      document.getElementById("moduleStage").innerHTML = `
+        <div class="max-w-md mx-auto bg-slate-900 text-white rounded-2xl p-10 text-center shadow-lg mt-6">
+          <div class="text-xs uppercase tracking-widest text-blue-400 font-bold mb-2">Ganti Lajur</div>
+          <div class="text-2xl font-extrabold">PINDAH KE LAJUR ${nextColNo} / ${totalCols}</div>
+          <div class="text-xs text-slate-400 mt-2">Bersiap menjumlahkan dari bawah ke atas...</div>
+        </div>
+      `;
+    }
+
+    function drawKraepelinActive(matrix, kp, totalCols) {
+      const col = matrix[kp.colIdx] || [];
+      const maxPairs = Math.max(0, col.length - 1);
+      if (kp.pairIdx >= maxPairs) {
+        document.getElementById("moduleStage").innerHTML = `
+          <div class="max-w-md mx-auto bg-white rounded-2xl border border-emerald-200 p-8 text-center mt-6">
+            <div class="text-lg font-extrabold text-emerald-700">Lajur ${kp.colIdx + 1} Tuntas!</div>
+            <p class="text-xs text-slate-500 mt-1">Menunggu perpindahan otomatis ke lajur berikutnya...</p>
+          </div>
+        `;
+        return;
+      }
+
+      const bottomDigit = col[kp.pairIdx];
+      const topDigit = col[kp.pairIdx + 1];
+
+      const keypadButtons = [1,2,3,4,5,6,7,8,9,0].map(d => `
+        <button type="button" onclick="handleKraepelinDigit(${d})"
+          class="py-3.5 rounded-xl bg-white hover:bg-blue-50 active:bg-blue-700 active:text-white border-2 border-slate-300 font-extrabold mono text-lg text-slate-900 transition">
+          ${d}
+        </button>
+      `).join("");
+
+      document.getElementById("moduleStage").innerHTML = `
+        <div class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 text-center">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-4">
+            <span>LAJUR ${kp.colIdx + 1} / ${totalCols}</span>
+            <span>SOAL ${kp.pairIdx + 1} / ${maxPairs}</span>
+          </div>
+
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl py-6 px-4 mb-5">
+            <div class="text-5xl font-extrabold mono text-slate-900 leading-tight">${topDigit}</div>
+            <div class="text-xs font-bold text-blue-600 my-1">+</div>
+            <div class="text-5xl font-extrabold mono text-slate-900 leading-tight">${bottomDigit}</div>
+            <div class="text-[11px] text-slate-400 mt-3">Ketik digit satuan hasil penjumlahan (bawah + atas)</div>
+          </div>
+
+          <div class="grid grid-cols-5 gap-2">${keypadButtons}</div>
+        </div>
+      `;
+    }
+
+    function handleKraepelinDigit(digit) {
+      if (state.activeModuleId !== "KRAEPELIN" || !state.isRuntimeActive) return;
+      const plugin = getModulePlugin("KRAEPELIN");
+      const kp = state.drafts.KRAEPELIN;
+      if (!plugin || !kp || kp.inPause) return;
+
+      const matrix = plugin.matrix || [];
+      const col = matrix[kp.colIdx] || [];
+      if (kp.pairIdx >= col.length - 1) return;
+
+      const expected = (Number(col[kp.pairIdx]) + Number(col[kp.pairIdx + 1])) % 10;
+      const isOk = Number(digit) === expected;
+
+      kp.colAnswered[kp.colIdx] = (kp.colAnswered[kp.colIdx] || 0) + 1;
+      if (isOk) {
+        kp.colCorrect[kp.colIdx] = (kp.colCorrect[kp.colIdx] || 0) + 1;
+      } else {
+        kp.colErrors[kp.colIdx] = (kp.colErrors[kp.colIdx] || 0) + 1;
+      }
+
+      if (!kp.rawInputs[kp.colIdx]) kp.rawInputs[kp.colIdx] = [];
+      kp.rawInputs[kp.colIdx].push(Number(digit));
+      kp.pairIdx += 1;
+      saveLocal();
+
+      drawKraepelinActive(matrix, kp, matrix.length);
+    }
+
+    async function submitKraepelinModule(statusNote = "Selesai 50 Lajur") {
+      clearAllTimers();
+      const kp = state.drafts.KRAEPELIN || { colCorrect: [], colAnswered: [], colErrors: [], rawInputs: {} };
+      const colCorrect = kp.colCorrect || [];
+      const colAnswered = kp.colAnswered || [];
+      const colErrors = kp.colErrors || [];
+
+      const totalCorrect = colCorrect.reduce((a, b) => a + b, 0);
+      const totalAnswered = colAnswered.reduce((a, b) => a + b, 0);
+      const totalErrors = colErrors.reduce((a, b) => a + b, 0);
+      const panker = colCorrect.length ? +(totalCorrect / colCorrect.length).toFixed(2) : 0;
+      const maxCol = colCorrect.length ? Math.max(...colCorrect) : 0;
+      const minCol = colCorrect.length ? Math.min(...colCorrect) : 0;
+      const janker = maxCol - minCol;
+      const firstHalf = colCorrect.slice(0, 25).reduce((a, b) => a + b, 0) / 25;
+      const secondHalf = colCorrect.slice(25, 50).reduce((a, b) => a + b, 0) / 25;
+      const hanker = +(secondHalf - firstHalf).toFixed(2);
+
+      const resPayload = {
+        totalCorrect,
+        totalAnswered,
+        totalErrors,
+        panker,
+        tianker: totalErrors,
+        janker,
+        hanker,
+        colCorrect,
+        colAnswered,
+        colErrors
+      };
+
+      delete state.drafts.KRAEPELIN;
+      await finalizeModuleSubmission("KRAEPELIN", resPayload, kp.rawInputs, statusNote,
+        `Total Benar: ${totalCorrect} • Salah: ${totalErrors} • Panker: ${panker} • Janker: ${janker} • Hanker: ${hanker}`
+      );
+    }
+
+    // =========================================================================
+    // 6. MANUAL SUBMIT & FINALIZE MODULE SUBMISSION
+    // =========================================================================
     function manualSubmitCurrentModule() {
-      if (state.activeModuleId === "SPM" && typeof MODUL_SPM !== "undefined" && state.spmDraft) {
-        const questions = MODUL_SPM.getQuestions();
-        const unanswered = [];
-        questions.forEach((_, i) => {
-          if (!state.spmDraft.answers[i]) unanswered.push(i + 1);
-        });
+      const modId = state.activeModuleId;
+      if (!modId) return;
 
-        const msg = unanswered.length > 0
-          ? `Masih ada ${unanswered.length} soal SPM yang belum dijawab (${unanswered.slice(0, 8).join(", ")}${unanswered.length > 8 ? ", ..." : ""}). Tetap kirim hasil SPM sekarang?`
-          : "Kirim seluruh jawaban modul SPM sekarang?";
-
-        if (confirm(msg)) {
-          submitSpmResult("Selesai Normal");
+      if (modId === "SET") {
+        const total = getModulePlugin("SET").getQuestions().length;
+        const ans = Object.values((state.drafts.SET || {}).answers || {}).filter(v => String(v || "").trim() !== "").length;
+        if (confirm(`Kirim jawaban SET Test sekarang? (${ans} dari ${total} soal terisi)`)) {
+          submitSetModule("Selesai Normal");
+        }
+      } else if (modId === "SPM") {
+        const total = getModulePlugin("SPM").getQuestions().length;
+        const ans = Object.values((state.drafts.SPM || {}).answers || {}).filter(Boolean).length;
+        if (confirm(`Kirim jawaban Tes SPM sekarang? (${ans} dari ${total} soal terisi)`)) {
+          submitSpmModule("Selesai Normal");
+        }
+      } else if (modId === "TIU" || modId === "C4") {
+        const total = (getModulePlugin(modId).questions || []).length;
+        const ans = Object.values((state.drafts[modId] || {}).answers || {}).filter(Boolean).length;
+        if (confirm(`Kirim jawaban modul ${modId} sekarang? (${ans} dari ${total} soal terisi)`)) {
+          submitMcImageModule(modId, "Selesai Normal");
+        }
+      } else if (modId === "DISC") {
+        const items = getModulePlugin("DISC").items || getModulePlugin("DISC").questions || [];
+        const ansObj = (state.drafts.DISC || {}).answers || {};
+        const done = items.filter((_, i) => ansObj[i] && ansObj[i].mostIdx !== undefined && ansObj[i].leastIdx !== undefined).length;
+        if (done < items.length) {
+          alert(`Mohon lengkapi seluruh 24 kelompok pernyataan DISC (baru lengkap ${done}/24).`);
+          return;
+        }
+        if (confirm("Kirim seluruh jawaban DISC sekarang?")) {
+          submitDiscModule("Selesai Normal");
+        }
+      } else if (modId === "PAPI") {
+        const items = getModulePlugin("PAPI").items || getModulePlugin("PAPI").questions || [];
+        const ansObj = (state.drafts.PAPI || {}).answers || {};
+        const done = Object.values(ansObj).filter(Boolean).length;
+        if (done < items.length) {
+          const firstMissing = items.findIndex((_, i) => !ansObj[i]);
+          alert(`Masih ada ${items.length - done} nomor PAPI Kostick yang belum dijawab (mulai nomor ${firstMissing + 1}).`);
+          const el = document.getElementById(`papiCard_${firstMissing}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        if (confirm("Kirim seluruh jawaban PAPI Kostick sekarang?")) {
+          submitPapiModule("Selesai Normal");
         }
       }
     }
 
-    async function submitSpmResult(statusNote = "Selesai Normal") {
-      if (runtimeTimerInterval) clearInterval(runtimeTimerInterval);
-      if (typeof MODUL_SPM === "undefined" || !state.spmDraft) return;
-
-      const scored = MODUL_SPM.score(state.spmDraft.answers || {});
+    async function finalizeModuleSubmission(modId, resultObj, answersObj, statusNote, summaryLine) {
       const strikesDelta = state.cheatStrikes;
       state.cheatStrikes = 0;
       state.isRuntimeActive = false;
-      state.progress.SPM = "DONE";
+      state.progress[modId] = "DONE";
+      saveLocal();
 
       const payload = {
         action: "submitModule",
         token: state.token,
-        module: "SPM",
+        module: modId,
         timestamp: new Date().toLocaleString("id-ID"),
         profile: state.profile,
-        result: scored,
+        result: resultObj,
         cheatStrikes: strikesDelta,
         statusNote: statusNote,
-        answersJSON: JSON.stringify(state.spmDraft.answers || {})
+        answersJSON: JSON.stringify(answersObj || {})
       };
-
-      state.spmDraft = null;
-      saveLocal();
 
       try {
         await fetch(WEBHOOK_URL, {
@@ -852,27 +1523,29 @@
         });
       } catch (err) {}
 
-      document.getElementById("intermissionTitle").textContent = "Hasil SPM Tersimpan";
-      document.getElementById("intermissionDesc").textContent = "Jawaban modul SPM Anda telah dikirim ke sistem.";
+      const meta = MODULES_META[modId] || { title: modId };
+      document.getElementById("intermissionTitle").textContent = `Hasil ${meta.title} Tersimpan`;
+      document.getElementById("intermissionDesc").textContent = "Data pengerjaan modul telah dikirim ke server.";
       document.getElementById("intermissionSummaryBox").innerHTML = `
-        <div><strong>Raw Score:</strong> ${scored.rawScore} / ${scored.totalQuestions} (${scored.percentage})</div>
-        <div><strong>Kategori Norma:</strong> ${scored.label} (P${scored.persentil})</div>
+        <div><strong>Ringkasan:</strong> ${summaryLine}</div>
         <div><strong>Status:</strong> ${statusNote}</div>
       `;
       showScreen("screen-intermission");
     }
 
     // =========================================================================
-    // 6. AKHIRI SESI (finishSession -> VOID)
+    // 7. AKHIRI SESI (finishSession -> VOID)
     // =========================================================================
     async function confirmFinishSession() {
-      const doneCount = MODULE_CATALOG.filter(m => String(state.progress[m.id] || "").toUpperCase() === "DONE").length;
-      const note = doneCount < MODULE_CATALOG.length
-        ? `Masih ada ${MODULE_CATALOG.length - doneCount} modul belum selesai. Mengakhiri sesi akan mengunci token (VOID). Lanjutkan?`
-        : "Akhiri sesi asesmen dan kunci token menjadi VOID?";
+      const totalMods = MODULE_LIST.length;
+      const pendingMods = MODULE_LIST.filter(id => String(state.progress[id] || "").toUpperCase() !== "DONE");
+      if (pendingMods.length > 0) {
+        alert(`Anda wajib menyelesaikan seluruh ${totalMods} alat tes sebelum menutup sesi.\n\nModul yang belum dikerjakan (${pendingMods.length}): ${pendingMods.join(", ")}`);
+        return;
+      }
 
-      if (!confirm(note)) return;
-      if (runtimeTimerInterval) clearInterval(runtimeTimerInterval);
+      if (!confirm("Seluruh 7 alat tes telah selesai. Kunci hasil akhir dan tutup sesi (VOID) sekarang?")) return;
+      clearAllTimers();
       state.isRuntimeActive = false;
       isUnloading = true;
 
@@ -885,7 +1558,7 @@
             action: "finishSession",
             token: state.token,
             timestamp: new Date().toLocaleString("id-ID"),
-            reason: doneCount === MODULE_CATALOG.length ? "SELESAI (VOID)" : `SELESAI DINI (${doneCount}/7 MODUL)`
+            reason: `SELESAI LENGKAP (${totalMods}/${totalMods} MODUL — VOID)`
           })
         });
       } catch (err) {}
@@ -896,8 +1569,19 @@
     }
 
     // =========================================================================
-    // 7. KEAMANAN RINGAN & PEMULIHAN REFRESH
+    // 8. KEYBOARD LISTENER (KRAEPELIN) & KEAMANAN RINGAN
     // =========================================================================
+    window.addEventListener("keydown", e => {
+      if (e.key === "F5" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r")) {
+        isUnloading = true;
+        return;
+      }
+      if (state.activeModuleId === "KRAEPELIN" && state.isRuntimeActive && /^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        handleKraepelinDigit(Number(e.key));
+      }
+    }, true);
+
     function showStrikeModal(reason) {
       if (isUnloading || isGracePeriod || !state.isRuntimeActive) return;
       state.cheatStrikes = Math.min(MAX_STRIKES, Number(state.cheatStrikes || 0) + 1);
@@ -917,21 +1601,8 @@
       document.body.classList.remove("focus-lost");
     }
 
-    window.addEventListener("keydown", e => {
-      if (e.key === "F5" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r")) {
-        isUnloading = true;
-      }
-    }, true);
-
-    window.addEventListener("beforeunload", () => {
-      isUnloading = true;
-      saveLocal();
-    });
-
-    window.addEventListener("pagehide", () => {
-      isUnloading = true;
-      saveLocal();
-    });
+    window.addEventListener("beforeunload", () => { isUnloading = true; saveLocal(); });
+    window.addEventListener("pagehide", () => { isUnloading = true; saveLocal(); });
 
     document.addEventListener("visibilitychange", () => {
       if (!state.isRuntimeActive || isUnloading || isGracePeriod) return;
@@ -948,7 +1619,7 @@
     });
 
     // =========================================================================
-    // 8. AUTO-RESTORE SAAT HALAMAN DIMUAT / DI-REFRESH
+    // 9. AUTO-RESTORE SAAT HALAMAN DIMUAT / DI-REFRESH
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
       const saved = loadLocal();
@@ -961,16 +1632,14 @@
           SET: "PENDING", SPM: "PENDING", TIU: "PENDING", DISC: "PENDING",
           KRAEPELIN: "PENDING", PAPI: "PENDING", C4: "PENDING"
         }, saved.progress || {});
+        state.drafts = saved.drafts || {};
 
         if (!state.registered) {
           document.getElementById("bioTokenChip").textContent = state.token;
           fillBiodataForm();
           showScreen("screen-biodata");
-        } else if (state.activeModuleId === "SPM" && state.spmDraft) {
-          state.isRuntimeActive = true;
-          showScreen("screen-runtime");
-          startGracePeriod(3000);
-          renderSpmRuntime();
+        } else if (state.activeModuleId && state.drafts[state.activeModuleId] && state.progress[state.activeModuleId] !== "DONE") {
+          beginActiveModule();
         } else {
           openHubScreen();
         }
