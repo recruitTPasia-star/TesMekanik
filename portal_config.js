@@ -79,7 +79,7 @@ window.PORTAL_CONFIG = {
     KRAEPELIN: {
       code: "KRAEPELIN",
       badge: "Kecepatan & Ketahanan",
-      title: "Tes Kraepelin (50 Lajur Standar Baku)",
+      title: "Tes Kraepelin",
       subtitle: "50 Lajur × 28 Angka (15 Detik / Lajur)",
       type: "kraepelin-grid",
       totalCols: 50,
