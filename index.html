@@ -42,21 +42,40 @@
   </div>
 
   <!-- TOP BAR -->
-  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+  <header class="bg-[#181924] text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-extrabold text-sm shrink-0">MK</div>
         <div class="truncate">
           <div id="appHeaderTitle" class="text-sm font-bold tracking-tight truncate">Portal Asesmen Terpadu — Kandidat Mekanik</div>
-          <div id="topTokenBadge" class="text-[11px] text-slate-400 mono truncate">Belum masuk sesi</div>
+          <div id="topCandidateSub" class="text-[11px] text-slate-400 truncate">Belum masuk sesi</div>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btnBackToHub" type="button" onclick="openHubScreen()" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700 transition">
-          Daftar Tes
+
+      <!-- STATUS PILLS & SESSION CONTROLS -->
+      <div id="sessionControls" class="hidden flex-wrap items-center gap-2 shrink-0">
+        <button id="btnBackToHub" type="button" onclick="openHubScreen()" class="hidden px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-600 text-slate-200 transition">
+          &larr; Daftar Tes
         </button>
-        <button id="btnEndSessionTop" type="button" onclick="confirmFinishSession()" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white transition">
+
+        <div id="topTokenBadge" class="px-3.5 py-1.5 rounded-full bg-[#222433] border border-slate-600/80 text-xs font-semibold mono text-slate-300">
+          Token: <span class="text-emerald-400 font-bold">-</span>
+        </div>
+
+        <div id="progressBadge" class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold mono">
+          0/7 Selesai
+        </div>
+
+        <div id="strikeBadge" class="px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-semibold mono">
+          Strike: 0/10
+        </div>
+
+        <button id="btnEndSessionTop" type="button" onclick="confirmFinishSession()" class="hidden px-4 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white transition shadow-xs">
           Selesai &amp; Tutup Sesi (7/7)
+        </button>
+
+        <button id="btnAbortSession" type="button" onclick="abortAndFailSession()" class="px-4 py-1.5 rounded-full bg-[#c94a53] hover:bg-rose-600 text-xs font-bold text-white transition shadow-xs">
+          Logout / Menyerah (Gagal)
         </button>
       </div>
     </div>
@@ -411,18 +430,60 @@
       if (kpPauseTimeout) { clearTimeout(kpPauseTimeout); kpPauseTimeout = null; }
     }
 
+    function updateTopBadges() {
+      const totalMods = MODULE_LIST.length;
+      const doneCount = MODULE_LIST.filter(id => String(state.progress[id] || "").toUpperCase() === "DONE").length;
+      const strikesNow = Number(state.totalStrikes || 0);
+
+      const subEl = document.getElementById("topCandidateSub");
+      if (subEl) {
+        subEl.textContent = state.token
+          ? (state.profile.name ? `Kandidat: ${state.profile.name} (${state.profile.posisi || "Mekanik"})` : "Sesi Aktif")
+          : "Belum masuk sesi";
+      }
+
+      const tokEl = document.getElementById("topTokenBadge");
+      if (tokEl) {
+        tokEl.innerHTML = `Token: <span class="text-emerald-400 font-bold">${state.token || "-"}</span>`;
+      }
+
+      const progEl = document.getElementById("progressBadge");
+      if (progEl) {
+        progEl.textContent = `${doneCount}/${totalMods} Selesai`;
+      }
+
+      const strkEl = document.getElementById("strikeBadge");
+      if (strkEl) {
+        strkEl.textContent = `Strike: ${strikesNow}/${MAX_STRIKES}`;
+        if (strikesNow >= MAX_STRIKES) {
+          strkEl.className = "px-3.5 py-1.5 rounded-full bg-rose-500/25 border border-rose-500/60 text-rose-300 text-xs font-bold mono";
+        } else {
+          strkEl.className = "px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-semibold mono";
+        }
+      }
+    }
+
     function showScreen(screenId) {
       document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
       const target = document.getElementById(screenId);
       if (target) target.classList.add("active");
 
       const inSession = Boolean(state.token) && screenId !== "screen-token" && screenId !== "screen-completed";
-      const allDone = MODULE_LIST.every(id => String(state.progress[id] || "").toUpperCase() === "DONE");
+      const totalMods = MODULE_LIST.length;
+      const doneCount = MODULE_LIST.filter(id => String(state.progress[id] || "").toUpperCase() === "DONE").length;
+      const allDone = doneCount === totalMods;
+
+      const controls = document.getElementById("sessionControls");
+      if (controls) {
+        controls.classList.toggle("hidden", !inSession);
+        controls.classList.toggle("flex", inSession);
+      }
+
       document.getElementById("btnBackToHub").classList.toggle("hidden", !inSession || screenId === "screen-hub" || screenId === "screen-biodata");
       document.getElementById("btnEndSessionTop").classList.toggle("hidden", !(inSession && allDone));
-      document.getElementById("topTokenBadge").textContent = state.token
-        ? `Token: ${state.token}${state.profile.name ? " • " + state.profile.name : ""}`
-        : "Belum masuk sesi";
+      document.getElementById("btnAbortSession").classList.toggle("hidden", !inSession || allDone);
+
+      updateTopBadges();
     }
 
     function startGracePeriod(ms = GRACE_MS) {
@@ -1615,6 +1676,60 @@
       showScreen("screen-completed");
     }
 
+    async function abortAndFailSession() {
+      if (!state.token) return;
+      const totalMods = MODULE_LIST.length;
+      const doneCount = MODULE_LIST.filter(id => String(state.progress[id] || "").toUpperCase() === "DONE").length;
+      const stoppedAt = state.activeModuleId || "Galeri Utama";
+
+      const ok = confirm(
+        `PERINGATAN KERAS!\n\nJika Anda klik Logout / Menyerah sekarang, token (${state.token}) langsung HANGUS (VOID) dan seluruh asesmen Anda dinyatakan GAGAL (${doneCount}/${totalMods} Selesai).\n\nYakin ingin keluar dan dianggap gagal?`
+      );
+      if (!ok) return;
+
+      clearAllTimers();
+      state.isRuntimeActive = false;
+      isUnloading = true;
+
+      const failReason = `GAGAL — Logout / Menyerah (${doneCount}/${totalMods} Selesai, Berhenti di ${stoppedAt}, Strike ${state.totalStrikes}/${MAX_STRIKES})`;
+      const payloadStr = JSON.stringify({
+        action: "finishSession",
+        token: state.token,
+        timestamp: new Date().toLocaleString("id-ID"),
+        reason: failReason
+      });
+
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(WEBHOOK_URL, payloadStr);
+        }
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: payloadStr
+        });
+      } catch (err) {}
+
+      localStorage.removeItem(LOCAL_STORAGE_KEY);
+      state.token = "";
+
+      const compEl = document.getElementById("screen-completed");
+      if (compEl) {
+        compEl.innerHTML = `
+          <div class="max-w-xl mx-auto bg-white rounded-2xl border border-rose-200 shadow-sm p-6 sm:p-8 text-center mt-6">
+            <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mx-auto mb-4 text-3xl font-extrabold">!</div>
+            <h2 class="text-2xl font-extrabold text-rose-700 mb-2">Sesi Dihentikan (GAGAL)</h2>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Anda telah keluar dari sesi asesmen sebelum menyelesaikan seluruh 7 alat tes. Status token Anda telah dikunci (<strong>VOID</strong>) dan tercatat <strong>GAGAL</strong> (${doneCount}/${totalMods} tes selesai).
+            </p>
+            <div class="text-xs text-slate-400 mono">Anda dapat menutup halaman ini.</div>
+          </div>
+        `;
+      }
+      showScreen("screen-completed");
+    }
+
     // =========================================================================
     // 8. KEYBOARD LISTENER (KRAEPELIN) & KEAMANAN RINGAN
     // =========================================================================
@@ -1635,6 +1750,7 @@
       state.totalStrikes = Math.min(MAX_STRIKES, Number(state.totalStrikes || 0) + 1);
       state.lastStrikeReason = `${state.totalStrikes}x (${reason})`;
       saveLocal();
+      updateTopBadges();
 
       document.getElementById("strikeTitle").textContent = `Peringatan Keamanan (${state.totalStrikes}/${MAX_STRIKES})`;
       const limitNote = state.totalStrikes >= MAX_STRIKES
