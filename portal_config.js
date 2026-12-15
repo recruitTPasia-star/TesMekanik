@@ -2,9 +2,9 @@
 // KONFIGURASI PORTAL ASESMEN MEKANIK TERPADU (7 ALAT TES — BEBAS URUTAN)
 // ============================================================================
 window.PORTAL_CONFIG = {
-  APP_TITLE: "Portal Asesmen Terpadu — Kandidat Mekanik",
+  APP_TITLE: "Portal Asesmen Terpadu",
   COMPANY_NAME: "HR Assessment Center",
-  WEBHOOK_URL: "PASTE_WEB_APP_URL_APPS_SCRIPT_ANDA_DI_SINI",
+  WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbxv7AgB8Va6xNM2qaS2h-O5k3a23YbiMap8HU_OdXkZ0OpHGh9SUaFiMva5oIOp49FL/exec",
   STORAGE_KEY: "portal_mekanik_7tes_session_v1",
 
   // Bebas urutan pengerjaan, wajib selesai seluruh 7 modul
