@@ -3,7 +3,7 @@ const MODUL_SPM = {
   name: "Tes SPM (Standard Progressive Matrices)",
   shortName: "Tes SPM",
   subtitle: "60 Soal Matriks Visual (Set A–E)",
-  durationSec: 20 * 60, // Sesuaikan durasi batas waktu SPM sesuai SOP HRD (detik)
+  durationSec: 25 * 60, // Sesuaikan durasi batas waktu SPM sesuai SOP HRD (detik)
   type: "image-choice",
   instructionHTML: `
     <p>Pada setiap soal terdapat sebuah <strong>gambar besar yang memiliki bagian berlubang</strong> dan beberapa <strong>gambar potongan kecil bernomor</strong> di bawahnya.</p>
