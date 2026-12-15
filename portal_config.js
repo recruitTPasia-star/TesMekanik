@@ -1,6 +1,5 @@
 // ============================================================================
-// KONFIGURASI PORTAL ASESMEN MEKANIK TERPADU (7 ALAT TES)
-// Seragam dengan arsitektur Portal Staff & Supervisor (portal_config.js)
+// KONFIGURASI PORTAL ASESMEN MEKANIK TERPADU (7 ALAT TES — BEBAS URUTAN)
 // ============================================================================
 window.PORTAL_CONFIG = {
   APP_TITLE: "Portal Asesmen Terpadu — Kandidat Mekanik",
@@ -8,8 +7,12 @@ window.PORTAL_CONFIG = {
   WEBHOOK_URL: "PASTE_WEB_APP_URL_APPS_SCRIPT_ANDA_DI_SINI",
   STORAGE_KEY: "portal_mekanik_7tes_session_v1",
 
-  // Urutan baterai 7 tes mekanik di galeri utama
-  BATTERY_ORDER: ["SET", "SPM", "TIU", "DISC", "KRAEPELIN", "PAPI", "C4"],
+  // Bebas urutan pengerjaan, wajib selesai seluruh 7 modul
+  FREE_ORDER: true,
+  REQUIRE_ALL_COMPLETED: true,
+
+  // Daftar 7 alat tes yang tampil di galeri (bisa dikerjakan dari mana saja dulu)
+  MODULE_LIST: ["SET", "SPM", "TIU", "DISC", "KRAEPELIN", "PAPI", "C4"],
 
   // Pengaturan Keamanan & Anti-Cheat Global
   MAX_STRIKES: 3,
@@ -19,7 +22,7 @@ window.PORTAL_CONFIG = {
   MODULES: {
     SET: {
       code: "SET",
-      stepLabel: "Tes 1 dari 7",
+      badge: "Klerikal & Hitung Cepat",
       title: "SET Test (Hitung Cepat Klerikal)",
       subtitle: "90 Soal Hitung Cepat (5 Menit)",
       type: "set-input",
@@ -33,7 +36,7 @@ window.PORTAL_CONFIG = {
     },
     SPM: {
       code: "SPM",
-      stepLabel: "Tes 2 dari 7",
+      badge: "Penalaran Abstrak",
       title: "Tes SPM (Standard Progressive Matrices)",
       subtitle: "60 Soal Matriks Visual Set A–E (25 Menit)",
       type: "spm-image",
@@ -47,7 +50,7 @@ window.PORTAL_CONFIG = {
     },
     TIU: {
       code: "TIU",
-      stepLabel: "Tes 3 dari 7",
+      badge: "Analogi Visual",
       title: "Tes Intelegensi Umum (TIU 5)",
       subtitle: "30 Soal Penalaran Visual (6 Menit)",
       type: "tiu-mc",
@@ -61,7 +64,7 @@ window.PORTAL_CONFIG = {
     },
     DISC: {
       code: "DISC",
-      stepLabel: "Tes 4 dari 7",
+      badge: "Profil Perilaku",
       title: "DISC Personality Assessment",
       subtitle: "24 Kelompok Pernyataan Most / Least (7 Menit)",
       type: "disc-matrix",
@@ -75,7 +78,7 @@ window.PORTAL_CONFIG = {
     },
     KRAEPELIN: {
       code: "KRAEPELIN",
-      stepLabel: "Tes 5 dari 7",
+      badge: "Kecepatan & Ketahanan",
       title: "Tes Kraepelin (50 Lajur Standar Baku)",
       subtitle: "50 Lajur × 28 Angka (15 Detik / Lajur)",
       type: "kraepelin-grid",
@@ -92,7 +95,7 @@ window.PORTAL_CONFIG = {
     },
     PAPI: {
       code: "PAPI",
-      stepLabel: "Tes 6 dari 7",
+      badge: "Inventori Kerja",
       title: "PAPI Kostick (Inventori Kepribadian Kerja)",
       subtitle: "90 Pasang Pernyataan A / B (15 Menit)",
       type: "papi-ab",
@@ -106,7 +109,7 @@ window.PORTAL_CONFIG = {
     },
     C4: {
       code: "C4",
-      stepLabel: "Tes 7 dari 7",
+      badge: "Pemahaman Teknis",
       title: "Tes Pemahaman Mekanik (C4)",
       subtitle: "68 Soal Gambar Mekanika (30 Menit)",
       type: "c4-mc",
