@@ -15,7 +15,7 @@ window.PORTAL_CONFIG = {
   MODULE_LIST: ["SET", "SPM", "TIU", "DISC", "KRAEPELIN", "PAPI", "C4"],
 
   // Pengaturan Keamanan & Anti-Cheat Global
-  MAX_STRIKES: 3,
+  MAX_STRIKES: 10,
   TRANSITION_GRACE_MS: 3500,
 
   // Metadata & Durasi Kalibrasi per Modul
@@ -23,7 +23,7 @@ window.PORTAL_CONFIG = {
     SET: {
       code: "SET",
       badge: "Klerikal & Hitung Cepat",
-      title: "SET Test (Hitung Cepat Klerikal)",
+      title: "SET Test",
       subtitle: "90 Soal Hitung Cepat (5 Menit)",
       type: "set-input",
       durationSec: 5 * 60, // 5 Menit (300 detik)
@@ -37,7 +37,7 @@ window.PORTAL_CONFIG = {
     SPM: {
       code: "SPM",
       badge: "Penalaran Abstrak",
-      title: "Tes SPM (Standard Progressive Matrices)",
+      title: "Tes SPM",
       subtitle: "60 Soal Matriks Visual Set A–E (25 Menit)",
       type: "spm-image",
       durationSec: 25 * 60, // 25 Menit (1500 detik)
@@ -65,7 +65,7 @@ window.PORTAL_CONFIG = {
     DISC: {
       code: "DISC",
       badge: "Profil Perilaku",
-      title: "DISC Personality Assessment",
+      title: "DISC",
       subtitle: "24 Kelompok Pernyataan Most / Least (7 Menit)",
       type: "disc-matrix",
       durationSec: 7 * 60, // 7 Menit (420 detik)
@@ -96,7 +96,7 @@ window.PORTAL_CONFIG = {
     PAPI: {
       code: "PAPI",
       badge: "Inventori Kerja",
-      title: "PAPI Kostick (Inventori Kepribadian Kerja)",
+      title: "PAPI Kostick",
       subtitle: "90 Pasang Pernyataan A / B (15 Menit)",
       type: "papi-ab",
       durationSec: 15 * 60, // 15 Menit (900 detik)
